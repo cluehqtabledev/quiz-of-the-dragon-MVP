@@ -1,0 +1,19 @@
+{
+  "name": "quiz-dragon-host",
+  "version": "1.0.0",
+  "description": "Quiz of the Dragon - Phase 1 MVP - Electron Host",
+  "main": "main.js",
+  "type": "module",
+  "scripts": {
+    "start": "electron ."
+  },
+  "keywords": ["electron", "quiz", "multiplayer"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "ws": "^8.14.2"
+  },
+  "devDependencies": {
+    "electron": "^28.0.0"
+  }
+}

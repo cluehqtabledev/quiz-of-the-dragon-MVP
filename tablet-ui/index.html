@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Quiz Player - Tablet</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="tablet">
+  <div class="tablet-container">
+    
+    <!-- Connection Screen -->
+    <div id="screen-connect" class="screen active">
+      <div class="connect-content">
+        <h1 class="app-title">🐉 Quiz of the Dragon</h1>
+        <div class="connect-form">
+          <input 
+            type="text" 
+            id="player-name-input" 
+            placeholder="Enter your name" 
+            maxlength="20"
+            autocomplete="off"
+          />
+          <input 
+            type="text" 
+            id="server-ip-input" 
+            placeholder="Server IP (e.g., 192.168.1.100)" 
+            value="localhost"
+            autocomplete="off"
+          />
+          <button id="btn-connect" class="btn btn-connect">Connect</button>
+        </div>
+        <div id="connect-status" class="status-message"></div>
+      </div>
+    </div>
+
+    <!-- Waiting/Lobby Screen -->
+    <div id="screen-waiting" class="screen">
+      <div class="waiting-content">
+        <h2>Connected!</h2>
+        <p class="player-info">Playing as: <strong id="player-display-name"></strong></p>
+        <div class="waiting-message">
+          <div class="spinner"></div>
+          <p id="waiting-text">Waiting for game to start...</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Question Screen -->
+    <div id="screen-answer" class="screen">
+      <div class="answer-content">
+        <div class="question-info">
+          <div class="round-badge">Round <span id="answer-round">1</span></div>
+          <h3 id="answer-question">Question text</h3>
+          <div class="range-info">
+            <span id="answer-range-min">0</span> - <span id="answer-range-max">100</span>
+            <span id="answer-unit"></span>
+          </div>
+        </div>
+
+        <div class="answer-input">
+          <div class="value-display">
+            <span id="answer-value">50</span>
+            <span id="answer-value-unit"></span>
+          </div>
+          
+          <div class="slider-container">
+            <input 
+              type="range" 
+              id="answer-slider" 
+              min="0" 
+              max="100" 
+              value="50"
+              class="slider"
+            />
+          </div>
+
+          <div class="button-controls">
+            <button id="btn-decrease" class="btn btn-adjust">- 10</button>
+            <button id="btn-decrease-small" class="btn btn-adjust">- 1</button>
+            <button id="btn-increase-small" class="btn btn-adjust">+ 1</button>
+            <button id="btn-increase" class="btn btn-adjust">+ 10</button>
+          </div>
+
+          <button id="btn-submit" class="btn btn-submit">Submit Answer</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Submitted Screen -->
+    <div id="screen-submitted" class="screen">
+      <div class="submitted-content">
+        <div class="checkmark">✓</div>
+        <h2>Answer Submitted!</h2>
+        <p class="submitted-value">Your answer: <strong id="submitted-value-display"></strong></p>
+        <p class="waiting-others">Waiting for other players...</p>
+      </div>
+    </div>
+
+    <!-- Results Screen (Round) -->
+    <div id="screen-result" class="screen">
+      <div class="result-content">
+        <h2 id="result-title">Round Result</h2>
+        <div id="result-badge" class="result-badge">
+          <!-- SAFE or BURNED -->
+        </div>
+        <div class="result-details">
+          <p>Your answer: <strong id="result-your-answer"></strong></p>
+          <p>Correct answer: <strong id="result-correct-answer"></strong></p>
+          <p>Safe segment: <strong id="result-safe-segment"></strong></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Final Results Screen -->
+    <div id="screen-final" class="screen">
+      <div class="final-content">
+        <h1>Game Over!</h1>
+        <div class="final-stats">
+          <p class="stat-label">Rounds Survived</p>
+          <p id="final-rounds-survived" class="stat-value">0</p>
+        </div>
+        <div id="final-rank" class="rank-display"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

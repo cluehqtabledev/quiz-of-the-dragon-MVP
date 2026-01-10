@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz of the Dragon - Projector</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="projector">
+  <div class="projector-container">
+    
+    <!-- IDLE / LOBBY Screen -->
+    <div id="screen-lobby" class="screen">
+      <div class="lobby-content">
+        <h1 class="game-title">🐉 QUIZ OF THE DRAGON</h1>
+        <div id="lobby-message" class="lobby-message">
+          Waiting to start...
+        </div>
+        <div id="lobby-players" class="lobby-players">
+          <!-- Player cards will be inserted here -->
+        </div>
+      </div>
+    </div>
+
+    <!-- QUESTION Screen -->
+    <div id="screen-question" class="screen" style="display: none;">
+      <div class="question-header">
+        <div class="round-indicator">Round <span id="question-round">1</span></div>
+      </div>
+      <div class="question-content">
+        <h2 id="question-text" class="question-text">Question text here</h2>
+        <div id="question-range" class="question-range">
+          Range: <span id="range-min">0</span> - <span id="range-max">100</span>
+          <span id="range-unit"></span>
+        </div>
+      </div>
+      <div class="submission-status">
+        <div id="submission-indicators" class="indicators">
+          <!-- Player submission indicators -->
+        </div>
+      </div>
+      <div id="wedge-display" class="wedge-display">
+        <!-- Wedge visualization will be rendered here -->
+      </div>
+    </div>
+
+    <!-- RESOLUTION Screen -->
+    <div id="screen-resolution" class="screen" style="display: none;">
+      <div class="resolution-header">
+        <h2>Round Results</h2>
+      </div>
+      <div class="resolution-content">
+        <div class="correct-answer-display">
+          <div class="label">Correct Answer</div>
+          <div id="correct-answer" class="value">42</div>
+        </div>
+        <div id="wedge-result-display" class="wedge-display">
+          <!-- Wedge with safe segment highlighted -->
+        </div>
+        <div id="results-list" class="results-list">
+          <!-- Player results will be listed here -->
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULTS Screen (Final) -->
+    <div id="screen-results" class="screen" style="display: none;">
+      <div class="results-header">
+        <h1>🏆 FINAL RESULTS</h1>
+      </div>
+      <div id="final-standings" class="final-standings">
+        <!-- Final standings table -->
+      </div>
+    </div>
+
+  </div>
+
+  <script src="projector.js"></script>
+</body>
+</html>

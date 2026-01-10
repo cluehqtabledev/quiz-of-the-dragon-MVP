@@ -1,0 +1,408 @@
+/* Tablet UI Styles */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.tablet-container {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+}
+
+.screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.screen.active {
+  display: flex;
+  opacity: 1;
+}
+
+/* ============================================
+   CONNECT SCREEN
+   ============================================ */
+
+.connect-content {
+  width: 100%;
+  max-width: 500px;
+  text-align: center;
+}
+
+.app-title {
+  font-size: 48px;
+  margin-bottom: 40px;
+  text-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+.connect-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.connect-form input {
+  padding: 20px;
+  font-size: 20px;
+  border: none;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #333;
+}
+
+.connect-form input:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.5);
+}
+
+.btn {
+  padding: 20px;
+  font-size: 22px;
+  font-weight: bold;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  user-select: none;
+}
+
+.btn:active {
+  transform: scale(0.95);
+}
+
+.btn-connect {
+  background: #4CAF50;
+  color: white;
+  margin-top: 10px;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.status-message {
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.status-message.info {
+  background: rgba(33, 150, 243, 0.3);
+  border: 1px solid #2196F3;
+}
+
+.status-message.error {
+  background: rgba(244, 67, 54, 0.3);
+  border: 1px solid #f44336;
+}
+
+/* ============================================
+   WAITING SCREEN
+   ============================================ */
+
+.waiting-content {
+  text-align: center;
+}
+
+.waiting-content h2 {
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+.player-info {
+  font-size: 24px;
+  margin-bottom: 60px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.waiting-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+}
+
+.waiting-message p {
+  font-size: 28px;
+}
+
+.spinner {
+  width: 60px;
+  height: 60px;
+  border: 6px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ============================================
+   ANSWER SCREEN
+   ============================================ */
+
+.answer-content {
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.question-info {
+  text-align: center;
+}
+
+.round-badge {
+  display: inline-block;
+  background: rgba(255, 215, 0, 0.3);
+  border: 2px solid #ffd700;
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.question-info h3 {
+  font-size: 28px;
+  margin-bottom: 15px;
+  line-height: 1.4;
+}
+
+.range-info {
+  font-size: 20px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.answer-input {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 30px;
+}
+
+.value-display {
+  text-align: center;
+  font-size: 64px;
+  font-weight: bold;
+  margin-bottom: 30px;
+  color: #ffd700;
+}
+
+.slider-container {
+  margin-bottom: 30px;
+}
+
+.slider {
+  width: 100%;
+  height: 12px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 6px;
+  outline: none;
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 40px;
+  height: 40px;
+  background: #ffd700;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+.slider::-moz-range-thumb {
+  width: 40px;
+  height: 40px;
+  background: #ffd700;
+  border-radius: 50%;
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+.button-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.btn-adjust {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  font-size: 20px;
+  padding: 15px;
+}
+
+.btn-submit {
+  background: #4CAF50;
+  color: white;
+  width: 100%;
+  font-size: 28px;
+  padding: 25px;
+}
+
+/* ============================================
+   SUBMITTED SCREEN
+   ============================================ */
+
+.submitted-content {
+  text-align: center;
+}
+
+.checkmark {
+  font-size: 120px;
+  color: #4CAF50;
+  margin-bottom: 30px;
+  animation: checkmark-pop 0.5s ease;
+}
+
+@keyframes checkmark-pop {
+  0% { transform: scale(0); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+.submitted-content h2 {
+  font-size: 42px;
+  margin-bottom: 20px;
+}
+
+.submitted-value {
+  font-size: 32px;
+  margin-bottom: 30px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.waiting-others {
+  font-size: 24px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* ============================================
+   RESULT SCREEN
+   ============================================ */
+
+.result-content {
+  text-align: center;
+  max-width: 500px;
+}
+
+.result-content h2 {
+  font-size: 48px;
+  margin-bottom: 30px;
+}
+
+.result-badge {
+  font-size: 72px;
+  font-weight: bold;
+  padding: 30px;
+  border-radius: 20px;
+  margin-bottom: 40px;
+}
+
+.result-badge.safe {
+  background: rgba(76, 175, 80, 0.3);
+  border: 4px solid #4CAF50;
+  color: #4CAF50;
+}
+
+.result-badge.burned {
+  background: rgba(244, 67, 54, 0.3);
+  border: 4px solid #f44336;
+  color: #f44336;
+}
+
+.result-details {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 30px;
+  text-align: left;
+}
+
+.result-details p {
+  font-size: 22px;
+  margin-bottom: 15px;
+  line-height: 1.6;
+}
+
+.result-details strong {
+  color: #ffd700;
+}
+
+/* ============================================
+   FINAL SCREEN
+   ============================================ */
+
+.final-content {
+  text-align: center;
+  max-width: 500px;
+}
+
+.final-content h1 {
+  font-size: 56px;
+  margin-bottom: 50px;
+}
+
+.final-stats {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 40px;
+  margin-bottom: 30px;
+}
+
+.stat-label {
+  font-size: 24px;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 10px;
+}
+
+.stat-value {
+  font-size: 96px;
+  font-weight: bold;
+  color: #ffd700;
+}
+
+.rank-display {
+  background: rgba(255, 215, 0, 0.2);
+  border: 2px solid #ffd700;
+  border-radius: 12px;
+  padding: 30px;
+}
+
+.rank-text {
+  font-size: 28px;
+}
+
+.rank-text strong {
+  color: #ffd700;
+  font-size: 36px;
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "text": "How many kilometers is it from Earth to the Moon?",
+    "minValue": 100000,
+    "maxValue": 500000,
+    "correctAnswer": 384400,
+    "unit": "km"
+  },
+  {
+    "text": "What is the boiling point of water at sea level?",
+    "minValue": 50,
+    "maxValue": 150,
+    "correctAnswer": 100,
+    "unit": "°C"
+  },
+  {
+    "text": "How many bones are in the adult human body?",
+    "minValue": 100,
+    "maxValue": 300,
+    "correctAnswer": 206,
+    "unit": "bones"
+  },
+  {
+    "text": "In what year did World War II end?",
+    "minValue": 1940,
+    "maxValue": 1950,
+    "correctAnswer": 1945,
+    "unit": ""
+  },
+  {
+    "text": "What percentage of Earth's surface is covered by water?",
+    "minValue": 40,
+    "maxValue": 90,
+    "correctAnswer": 71,
+    "unit": "%"
+  },
+  {
+    "text": "How many days does it take Earth to orbit the Sun?",
+    "minValue": 300,
+    "maxValue": 400,
+    "correctAnswer": 365,
+    "unit": "days"
+  },
+  {
+    "text": "What is the speed of light in kilometers per second?",
+    "minValue": 200000,
+    "maxValue": 400000,
+    "correctAnswer": 299792,
+    "unit": "km/s"
+  },
+  {
+    "text": "How many minutes are in a week?",
+    "minValue": 5000,
+    "maxValue": 15000,
+    "correctAnswer": 10080,
+    "unit": "minutes"
+  }
+]

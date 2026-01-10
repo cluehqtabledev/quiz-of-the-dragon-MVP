@@ -1,0 +1,6 @@
+node_modules/
+*.log
+.DS_Store
+electron-host/data/session_*.json
+dist/
+build/

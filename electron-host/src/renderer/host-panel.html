@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Host Control Panel</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="host-panel">
+  <div class="container">
+    <header>
+      <h1>🐉 Quiz of the Dragon</h1>
+      <h2>Host Control Panel</h2>
+    </header>
+
+    <section class="status-section">
+      <h3>Game Status</h3>
+      <div class="status-info">
+        <div class="status-item">
+          <span class="label">State:</span>
+          <span id="game-state" class="value">IDLE</span>
+        </div>
+        <div class="status-item">
+          <span class="label">Round:</span>
+          <span id="current-round" class="value">0 / 0</span>
+        </div>
+        <div class="status-item">
+          <span class="label">Players:</span>
+          <span id="player-count" class="value">0</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="players-section">
+      <h3>Connected Players</h3>
+      <div id="players-list" class="players-list">
+        <p class="placeholder">No players connected</p>
+      </div>
+    </section>
+
+    <section class="controls-section">
+      <h3>Controls</h3>
+      <div class="button-group">
+        <button id="btn-start-session" class="btn btn-primary">
+          Start Session
+        </button>
+        <button id="btn-start-game" class="btn btn-success" disabled>
+          Start Game
+        </button>
+        <button id="btn-resolve-round" class="btn btn-warning" disabled>
+          Resolve Round
+        </button>
+        <button id="btn-continue" class="btn btn-info" disabled>
+          Continue
+        </button>
+        <button id="btn-end-session" class="btn btn-danger" disabled>
+          End Session
+        </button>
+      </div>
+    </section>
+
+    <section class="log-section">
+      <h3>Activity Log</h3>
+      <div id="activity-log" class="log-box">
+        <p class="log-entry">System ready</p>
+      </div>
+    </section>
+  </div>
+
+  <script src="host-panel.js"></script>
+</body>
+</html>
