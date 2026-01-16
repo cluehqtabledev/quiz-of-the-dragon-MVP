@@ -99,6 +99,12 @@ section h3 {
   opacity: 0.6;
 }
 
+.player-item.eliminated {
+  border-left-color: #f44336;
+  opacity: 0.7;
+  background: #3a2a2a;
+}
+
 .player-name {
   font-weight: bold;
 }
@@ -297,6 +303,22 @@ section h3 {
 
 .submission-status {
   margin-bottom: 40px;
+  width: 100%;
+}
+
+.submission-summary {
+  text-align: center;
+  font-size: 28px;
+  color: #ffd700;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.indicators-list {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
 }
 
 .indicators {
@@ -314,6 +336,7 @@ section h3 {
   align-items: center;
   gap: 15px;
   font-size: 24px;
+  min-width: 200px;
 }
 
 .indicator.submitted {
@@ -321,9 +344,17 @@ section h3 {
   border: 2px solid #4CAF50;
 }
 
+.indicator.submitted .status {
+  color: #4CAF50;
+}
+
 .indicator.waiting {
   background: rgba(255, 152, 0, 0.3);
   border: 2px solid #FF9800;
+}
+
+.indicator.waiting .status {
+  color: #FF9800;
 }
 
 /* Wedge Display */

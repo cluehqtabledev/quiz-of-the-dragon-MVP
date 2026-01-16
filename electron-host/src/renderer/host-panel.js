@@ -91,17 +91,22 @@ function updatePlayersList(players) {
     return;
   }
 
-  playersListEl.innerHTML = players.map(player => `
-    <div class="player-item ${player.connected ? 'connected' : 'disconnected'}">
-      <span class="player-name">${player.name}</span>
-      <span class="player-status">
-        ${player.connected ? 
-          (player.submitted ? '✓ Submitted' : '⏳ Waiting') : 
-          '⚫ Disconnected'
-        }
-      </span>
-    </div>
-  `).join('');
+  playersListEl.innerHTML = players.map(player => {
+    const statusIcon = player.connected ? 
+      (player.isAlive === false ? '💀 Eliminated' :
+       player.submitted ? '✓ Submitted' : '⏳ Waiting') : 
+      '⚫ Disconnected';
+    
+    const statusClass = player.isAlive === false ? 'eliminated' : 
+                        player.connected ? 'connected' : 'disconnected';
+    
+    return `
+      <div class="player-item ${statusClass}">
+        <span class="player-name">${player.name}</span>
+        <span class="player-status">${statusIcon}</span>
+      </div>
+    `;
+  }).join('');
 }
 
 /**

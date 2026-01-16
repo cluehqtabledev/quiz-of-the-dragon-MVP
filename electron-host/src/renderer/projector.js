@@ -131,13 +131,24 @@ function showQuestionScreen(data) {
 function updateSubmissionIndicators(players) {
   const indicatorsEl = document.getElementById('submission-indicators');
   
-  const connectedPlayers = players.filter(p => p.connected);
-  indicatorsEl.innerHTML = connectedPlayers.map(player => `
-    <div class="indicator ${player.submitted ? 'submitted' : 'waiting'}">
-      <span class="player-name">${player.name}</span>
-      <span class="status">${player.submitted ? '✓' : '⏳'}</span>
-    </div>
-  `).join('');
+  const alivePlayers = players.filter(p => p.connected && (p.isAlive !== false));
+  const submittedCount = alivePlayers.filter(p => p.submitted).length;
+  const totalCount = alivePlayers.length;
+  
+  let html = `<div class="submission-summary">Submitted: ${submittedCount} / ${totalCount}</div>`;
+  html += '<div class="indicators-list">';
+  
+  alivePlayers.forEach(player => {
+    html += `
+      <div class="indicator ${player.submitted ? 'submitted' : 'waiting'}">
+        <span class="player-name">${player.name}</span>
+        <span class="status">${player.submitted ? '✓ Submitted' : '⏳ Waiting'}</span>
+      </div>
+    `;
+  });
+  
+  html += '</div>';
+  indicatorsEl.innerHTML = html;
 }
 
 /**

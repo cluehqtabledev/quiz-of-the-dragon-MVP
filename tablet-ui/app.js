@@ -10,6 +10,8 @@ let playerId = null;
 let playerName = null;
 let currentQuestion = null;
 let myResult = null;
+let resultTimeout = null;  // Track timeout for auto-clearing result screen
+let isEliminated = false;  // Track if player is eliminated
 
 // DOM Elements
 const screenConnect = document.getElementById('screen-connect');
@@ -124,20 +126,37 @@ function handleConnect() {
     };
 
     ws.onmessage = (event) => {
-      const message = JSON.parse(event.data);
-      handleServerMessage(message);
+      try {
+        const message = JSON.parse(event.data);
+        handleServerMessage(message);
+      } catch (error) {
+        console.error('Error handling message:', error);
+      }
     };
 
     ws.onerror = (error) => {
       console.error('WebSocket error:', error);
-      connectStatus.textContent = 'Connection failed';
+      connectStatus.textContent = 'Connection failed - check server IP and network';
       connectStatus.className = 'status-message error';
     };
 
-    ws.onclose = () => {
-      console.log('Disconnected from server');
-      connectStatus.textContent = 'Disconnected';
-      connectStatus.className = 'status-message error';
+    ws.onclose = (event) => {
+      console.log('WebSocket closed:', event.code, event.reason);
+      // Only show disconnect screen if we have a playerId (were connected)
+      // and we're not already on the connect screen
+      const currentScreen = document.querySelector('.screen.active');
+      const isOnConnectScreen = currentScreen && currentScreen.id === 'screen-connect';
+      
+      if (playerId && !isOnConnectScreen) {
+        setTimeout(() => {
+          showScreen('connect');
+          connectStatus.textContent = 'Connection lost - please reconnect';
+          connectStatus.className = 'status-message error';
+        }, 100);
+      }
+      
+      ws = null;
+      playerId = null;
     };
 
   } catch (error) {
@@ -152,6 +171,7 @@ function handleConnect() {
  */
 function handleServerMessage(message) {
   const { type, payload } = message;
+  console.log('Server message:', type, payload);
 
   switch (type) {
     case SERVER_EVENTS.CONNECTION_ACK:
@@ -180,6 +200,21 @@ function handleServerMessage(message) {
 
     case SERVER_EVENTS.ERROR:
       console.error('Server error:', payload.message);
+      // Show error to user
+      if (payload.message.includes('Eliminated')) {
+        // Player tried to submit but is eliminated
+        console.log('Eliminated player attempted to submit');
+        isEliminated = true;  // Mark as eliminated
+        btnSubmit.disabled = true;  // Disable submit button
+        showScreen('waiting');
+        document.getElementById('waiting-text').textContent = 'You have been eliminated. Watching remaining players...';
+      } else if (payload.message.includes('Maximum')) {
+        connectStatus.textContent = payload.message;
+        connectStatus.className = 'status-message error';
+        showScreen('connect');
+      } else {
+        alert(payload.message);
+      }
       break;
   }
 }
@@ -190,6 +225,7 @@ function handleServerMessage(message) {
 function handleConnectionAck(payload) {
   playerId = payload.playerId;
   playerName = payload.playerName;
+  isEliminated = false;  // Reset elimination status on connection
   
   console.log(`Connected as ${playerName} (${playerId})`);
   
@@ -204,6 +240,8 @@ function handleGameStateUpdate(payload) {
   const { state, currentRound, totalRounds } = payload;
 
   if (state === 'LOBBY') {
+    // Reset elimination status when new game starts
+    isEliminated = false;
     showScreen('waiting');
     document.getElementById('waiting-text').textContent = 'Waiting for game to start...';
   }
@@ -213,10 +251,19 @@ function handleGameStateUpdate(payload) {
  * Handle question start
  */
 function handleQuestionStart(payload) {
+  console.log('Question start received:', payload);
   currentQuestion = payload;
+  
+  // Clear any pending result screen timeout
+  if (resultTimeout) {
+    clearTimeout(resultTimeout);
+    resultTimeout = null;
+  }
   
   const { roundNumber, question } = payload;
   
+  // Always show the question - the server will reject submission if player is eliminated
+  // This allows eliminated players to still see what's happening
   document.getElementById('answer-round').textContent = roundNumber;
   document.getElementById('answer-question').textContent = question.text;
   document.getElementById('answer-range-min').textContent = question.minValue;
@@ -262,27 +309,48 @@ function adjustValue(increment) {
  */
 function handleSubmitAnswer() {
   const value = parseInt(answerSlider.value);
+  const minValue = parseInt(answerSlider.min);
+  const maxValue = parseInt(answerSlider.max);
   
-  ws.send(JSON.stringify({
-    type: CLIENT_EVENTS.SUBMIT_ANSWER,
-    payload: {
-      playerId: playerId,
-      value: value,
-      timestamp: Date.now()
-    }
-  }));
+  // Client-side validation
+  if (value < minValue || value > maxValue) {
+    alert(`Answer must be between ${minValue} and ${maxValue}`);
+    return;
+  }
+  
+  try {
+    ws.send(JSON.stringify({
+      type: CLIENT_EVENTS.SUBMIT_ANSWER,
+      payload: {
+        playerId: playerId,
+        value: value,
+        timestamp: Date.now()
+      }
+    }));
 
-  btnSubmit.disabled = true;
-  
-  document.getElementById('submitted-value-display').textContent = `${value} ${currentQuestion.question.unit}`;
-  showScreen('submitted');
+    btnSubmit.disabled = true;
+    
+    document.getElementById('submitted-value-display').textContent = `${value} ${currentQuestion.question.unit}`;
+    showScreen('submitted');
+  } catch (error) {
+    console.error('Failed to submit answer:', error);
+    alert('Failed to submit answer. Please try again.');
+  }
 }
 
 /**
  * Handle round results
  */
 function handleRoundResults(payload) {
+  console.log('Round results received:', payload);
+  
   const { correctAnswer, safeSegment, results } = payload;
+  
+  // Clear any existing timeout first
+  if (resultTimeout) {
+    clearTimeout(resultTimeout);
+    resultTimeout = null;
+  }
   
   // Find my result
   myResult = results.find(r => r.playerId === playerId);
@@ -304,11 +372,18 @@ function handleRoundResults(payload) {
     
     showScreen('result');
     
-    // Auto-return to waiting after 5 seconds
-    setTimeout(() => {
+    // Auto-return to waiting after 5 seconds (will be cleared if game ends or new question starts)
+    resultTimeout = setTimeout(() => {
+      console.log('Result timeout - returning to waiting');
       showScreen('waiting');
       document.getElementById('waiting-text').textContent = 'Waiting for next round...';
+      resultTimeout = null;
     }, 5000);
+  } else {
+    // Player didn't submit or not found in results
+    console.warn('Player not found in round results');
+    showScreen('waiting');
+    document.getElementById('waiting-text').textContent = 'Waiting for next round...';
   }
 }
 
@@ -316,6 +391,14 @@ function handleRoundResults(payload) {
  * Handle game end
  */
 function handleGameEnd(payload) {
+  console.log('Game ended, showing final results');
+  
+  // Clear any pending timeouts that might interfere
+  if (resultTimeout) {
+    clearTimeout(resultTimeout);
+    resultTimeout = null;
+  }
+  
   const { finalStandings } = payload;
   
   // Find my standing
@@ -327,31 +410,44 @@ function handleGameEnd(payload) {
     
     const rankDisplay = document.getElementById('final-rank');
     rankDisplay.innerHTML = `<p class="rank-text">You finished <strong>#${myRank}</strong> out of ${finalStandings.length}</p>`;
-    
-    showScreen('final');
+  } else {
+    // Player not found in standings (shouldn't happen, but handle it)
+    console.warn('Player not found in final standings');
+    document.getElementById('final-rounds-survived').textContent = '0';
+    document.getElementById('final-rank').innerHTML = '<p class="rank-text">Results unavailable</p>';
   }
+  
+  // Always show final screen
+  showScreen('final');
 }
 
 /**
  * Handle session ended
  */
 function handleSessionEnded(payload) {
-  // Close WebSocket connection
-  if (ws) {
-    ws.close();
-    ws = null;
+  // Clear any pending timeouts
+  if (resultTimeout) {
+    clearTimeout(resultTimeout);
+    resultTimeout = null;
   }
   
-  // Reset state
+  // Reset state first
   playerId = null;
   playerName = null;
   currentQuestion = null;
   myResult = null;
+  isEliminated = false;
   
   // Show connection screen with message
   connectStatus.textContent = 'Session ended by host. Please reconnect.';
   connectStatus.className = 'status-message info';
   showScreen('connect');
+  
+  // Close WebSocket connection after showing message
+  if (ws) {
+    ws.close();
+    ws = null;
+  }
 }
 
 // Initialize when DOM is ready
