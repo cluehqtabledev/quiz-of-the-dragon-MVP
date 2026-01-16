@@ -82,41 +82,59 @@ export class GameWebSocketServer {
    * Handle player connection
    */
   handlePlayerConnect(ws, payload) {
-    const { playerName, deviceId } = payload;
-    
-    const { playerId, playerName: confirmedName } = this.gameState.addPlayer(playerName, deviceId);
-    
-    // Store client connection
-    this.clients.set(playerId, ws);
-    ws.playerId = playerId;  // Attach playerId to socket for later reference
-
-    // Send acknowledgment to connecting player
-    this.send(ws, {
-      type: SERVER_EVENTS.CONNECTION_ACK,
-      payload: {
-        playerId,
-        playerName: confirmedName
+    try {
+      const { playerName, deviceId } = payload;
+      
+      if (!playerName || playerName.trim().length === 0) {
+        throw new Error('Player name is required');
       }
-    });
+      
+      const { playerId, playerName: confirmedName } = this.gameState.addPlayer(playerName, deviceId);
+      
+      // Store client connection
+      this.clients.set(playerId, ws);
+      ws.playerId = playerId;  // Attach playerId to socket for later reference
 
-    // Broadcast updated game state to all clients
-    this.broadcastGameState();
+      // Send acknowledgment to connecting player
+      this.send(ws, {
+        type: SERVER_EVENTS.CONNECTION_ACK,
+        payload: {
+          playerId,
+          playerName: confirmedName
+        }
+      });
+
+      // Broadcast updated game state to all clients
+      this.broadcastGameState();
+    } catch (error) {
+      console.error('Failed to connect player:', error);
+      this.sendError(ws, error.message);
+    }
   }
 
   /**
    * Handle answer submission
    */
   handleSubmitAnswer(ws, payload) {
-    const { playerId, value, timestamp } = payload;
-    
-    this.gameState.submitAnswer(playerId, value, timestamp);
+    try {
+      const { playerId, value, timestamp } = payload;
+      
+      if (typeof value !== 'number' || isNaN(value)) {
+        throw new Error('Invalid answer value');
+      }
+      
+      this.gameState.submitAnswer(playerId, value, timestamp);
 
-    // Broadcast updated game state
-    this.broadcastGameState();
+      // Broadcast updated game state
+      this.broadcastGameState();
 
-    // Check if all players submitted (optional auto-progression trigger)
-    if (this.gameState.allPlayersSubmitted()) {
-      console.log('All players submitted - ready for resolution');
+      // Check if all players submitted
+      if (this.gameState.allPlayersSubmitted()) {
+        console.log('All players submitted - ready for resolution');
+      }
+    } catch (error) {
+      console.error('Failed to submit answer:', error);
+      this.sendError(ws, error.message);
     }
   }
 
@@ -135,10 +153,14 @@ export class GameWebSocketServer {
    */
   handleDisconnect(ws) {
     if (ws.playerId) {
-      console.log(`Player ${ws.playerId} disconnected`);
+      const player = this.gameState.players.get(ws.playerId);
+      const playerName = player ? player.name : ws.playerId;
+      console.log(`Player ${playerName} (${ws.playerId}) disconnected`);
       this.gameState.removePlayer(ws.playerId);
       this.clients.delete(ws.playerId);
       this.broadcastGameState();
+    } else {
+      console.log('Unknown client disconnected');
     }
   }
 
@@ -148,7 +170,9 @@ export class GameWebSocketServer {
   send(ws, message) {
     if (ws.readyState === ws.OPEN) {
       ws.send(JSON.stringify(message));
+      return true;
     }
+    return false;
   }
 
   /**
@@ -165,9 +189,15 @@ export class GameWebSocketServer {
    * Broadcast message to all connected clients
    */
   broadcast(message) {
+    const clientCount = this.clients.size;
+    console.log(`Broadcasting ${message.type} to ${clientCount} clients`);
+    let successCount = 0;
     this.clients.forEach((ws) => {
-      this.send(ws, message);
+      if (this.send(ws, message)) {
+        successCount++;
+      }
     });
+    console.log(`Successfully sent to ${successCount}/${clientCount} clients`);
   }
 
   /**
@@ -206,6 +236,7 @@ export class GameWebSocketServer {
    * Broadcast game end
    */
   broadcastGameEnd(finalResults) {
+    console.log('Broadcasting GAME_END with results:', finalResults);
     this.broadcast({
       type: SERVER_EVENTS.GAME_END,
       payload: finalResults
@@ -239,12 +270,16 @@ export class GameWebSocketServer {
   continueGame() {
     const result = this.gameState.continueGame();
     
+    console.log(`Continue game - new state: ${this.gameState.state}`);
+    
     if (this.gameState.state === 'RESULTS') {
       // Game ended
+      console.log('Game has ended, broadcasting final results');
       this.broadcastGameState();
       this.broadcastGameEnd(result);
     } else {
       // Next question
+      console.log('Starting next round');
       this.broadcastGameState();
       this.broadcastQuestionStart();
     }

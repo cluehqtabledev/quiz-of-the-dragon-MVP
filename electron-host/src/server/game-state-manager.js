@@ -32,11 +32,37 @@ export class GameStateManager {
     try {
       const questionsPath = path.join(__dirname, '../../data/questions.json');
       const data = fs.readFileSync(questionsPath, 'utf8');
-      this.questions = JSON.parse(data);
-      console.log(`Loaded ${this.questions.length} questions`);
+      const questions = JSON.parse(data);
+
+      // Validate questions structure
+      if (!Array.isArray(questions)) {
+        throw new Error('Questions must be an array');
+      }
+
+      questions.forEach((q, index) => {
+        if (!q.text || typeof q.text !== 'string') {
+          throw new Error(`Question ${index + 1}: missing or invalid text`);
+        }
+        if (typeof q.minValue !== 'number' || typeof q.maxValue !== 'number') {
+          throw new Error(`Question ${index + 1}: invalid minValue or maxValue`);
+        }
+        if (q.minValue >= q.maxValue) {
+          throw new Error(`Question ${index + 1}: minValue must be less than maxValue`);
+        }
+        if (typeof q.correctAnswer !== 'number') {
+          throw new Error(`Question ${index + 1}: invalid correctAnswer`);
+        }
+        if (q.correctAnswer < q.minValue || q.correctAnswer > q.maxValue) {
+          throw new Error(`Question ${index + 1}: correctAnswer must be within range`);
+        }
+      });
+
+      this.questions = questions;
+      console.log(`Loaded and validated ${this.questions.length} questions`);
     } catch (error) {
       console.error('Failed to load questions:', error);
       this.questions = [];
+      throw error;  // Re-throw to notify about critical failure
     }
   }
 
@@ -59,20 +85,35 @@ export class GameStateManager {
    * Add a player to the session
    */
   addPlayer(playerName, deviceId) {
+    // Enforce max players
+    const connectedPlayers = Array.from(this.players.values()).filter(p => p.connected);
+    if (connectedPlayers.length >= GAME_CONFIG.MAX_PLAYERS) {
+      throw new Error(`Maximum ${GAME_CONFIG.MAX_PLAYERS} players allowed`);
+    }
+
+    // Handle duplicate names by appending a number
+    let finalName = playerName;
+    let counter = 2;
+    while (Array.from(this.players.values()).some(p => p.name === finalName && p.connected)) {
+      finalName = `${playerName}_${counter}`;
+      counter++;
+    }
+
     const playerId = `player_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
     
     const player = {
       id: playerId,
-      name: playerName,
+      name: finalName,
       deviceId: deviceId,
       connected: true,
       submitted: false,
-      roundsSurvived: 0
+      roundsSurvived: 0,
+      isAlive: true  // Track if player is still in the game
     };
 
     this.players.set(playerId, player);
-    console.log(`Player added: ${playerName} (${playerId})`);
-    return { playerId, playerName };
+    console.log(`Player added: ${finalName} (${playerId})`);
+    return { playerId, playerName: finalName };
   }
 
   /**
@@ -104,9 +145,11 @@ export class GameStateManager {
     this.currentQuestion = this.getQuestionForRound(this.currentRound);
     this.submissions.clear();
     
-    // Reset submitted flags
+    // Reset submitted flags and set all players as alive
     this.players.forEach(player => {
       player.submitted = false;
+      player.isAlive = true;
+      player.roundsSurvived = 0;
     });
 
     console.log(`Game started - Round ${this.currentRound}`);
@@ -134,6 +177,20 @@ export class GameStateManager {
     const player = this.players.get(playerId);
     if (!player) {
       throw new Error('Player not found');
+    }
+
+    // Prevent eliminated players from submitting
+    if (!player.isAlive) {
+      throw new Error('Eliminated players cannot submit answers');
+    }
+
+    // Validate answer is within question range
+    if (!this.currentQuestion) {
+      throw new Error('No active question');
+    }
+
+    if (value < this.currentQuestion.minValue || value > this.currentQuestion.maxValue) {
+      throw new Error(`Answer must be between ${this.currentQuestion.minValue} and ${this.currentQuestion.maxValue}`);
     }
 
     this.submissions.set(playerId, {
@@ -192,6 +249,15 @@ export class GameStateManager {
 
       if (isSafe) {
         player.roundsSurvived++;
+      } else {
+        player.isAlive = false;  // Mark player as eliminated
+      }
+    });
+
+    // Mark players who didn't submit as eliminated
+    this.players.forEach(player => {
+      if (player.connected && player.isAlive && !this.submissions.has(player.id)) {
+        player.isAlive = false;
       }
     });
 
@@ -267,7 +333,7 @@ export class GameStateManager {
       this.currentQuestion = this.getQuestionForRound(this.currentRound);
       this.submissions.clear();
 
-      // Reset submitted flags
+      // Reset submitted flags (but keep isAlive status)
       this.players.forEach(player => {
         player.submitted = false;
       });

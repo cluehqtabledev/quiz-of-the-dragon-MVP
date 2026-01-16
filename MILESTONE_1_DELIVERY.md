@@ -132,7 +132,7 @@ Key Files:
 
 
 
-itecture Overview:**
+itecture Overview:
 
 
 ┌─────────────────────────────────────────────────────────┐
@@ -172,9 +172,9 @@ Architecture Overview:       ┌──────────────┐   
   HTTP :9000   HTTP :9000   HTTP :9000
 ```
 
-**Data Flow:**
+Data Flow:
 
-1. **Session Start:**
+1. Session Start:
    - Host → Main Process → WebSocket Server
    - State: IDLE → LOBBY
    - Server broadcasts `GAME_STATE_UPDATE` to all clients

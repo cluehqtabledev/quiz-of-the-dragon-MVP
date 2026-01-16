@@ -90,7 +90,7 @@ Gameplay Flow
 4. Question appears on projector and tablets
 5. Players submit numerical guesses using slider
 6. Host resolves the round
-7. System calculates which **segment** contains the correct answer
+7. System calculates which segment contains the correct answer
 8. Players in the safe segment survive; others are "burned"
 9. Results displayed
 10. Continue to next round or view final results
@@ -242,3 +242,4 @@ Testing Checklist
 - Session data is saved to JSON
 
 Built for Phase 1 MVP - Quiz of the Dragon
+
