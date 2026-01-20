@@ -19,9 +19,12 @@ export class GameStateManager {
     this.currentRound = 0;
     this.totalRounds = GAME_CONFIG.TOTAL_ROUNDS;
     this.questions = [];
+    this.shuffledQuestions = [];  // Randomized questions for current game
     this.currentQuestion = null;
     this.submissions = new Map();  // playerId -> submitted value
     this.roundHistory = [];  // Array of round results
+    this.questionTimer = null;  // Timer for auto-progression
+    this.questionStartTime = null;  // Track when question started
     this.loadQuestions();
   }
 
@@ -67,6 +70,18 @@ export class GameStateManager {
   }
 
   /**
+   * Shuffle array using Fisher-Yates algorithm
+   */
+  shuffleArray(array) {
+    const shuffled = [...array];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    return shuffled;
+  }
+
+  /**
    * Start a new game session
    */
   startSession() {
@@ -77,14 +92,38 @@ export class GameStateManager {
     this.state = GAME_STATES.LOBBY;
     this.currentRound = 0;
     this.roundHistory = [];
+    
+    // Shuffle questions for this session
+    this.shuffledQuestions = this.shuffleArray(this.questions);
+    
     console.log('Session started - now in LOBBY');
     return this.getGameState();
+  }
+
+  /**
+   * Sanitize player name
+   */
+  sanitizePlayerName(name) {
+    // Remove any HTML tags
+    let sanitized = name.replace(/<[^>]*>/g, '');
+    // Remove special characters except letters, numbers, spaces, underscores
+    sanitized = sanitized.replace(/[^a-zA-Z0-9\s_-]/g, '');
+    // Trim and limit length
+    sanitized = sanitized.trim().substring(0, 20);
+    return sanitized;
   }
 
   /**
    * Add a player to the session
    */
   addPlayer(playerName, deviceId) {
+    // Sanitize input
+    const sanitizedName = this.sanitizePlayerName(playerName);
+    
+    if (!sanitizedName || sanitizedName.length === 0) {
+      throw new Error('Invalid player name');
+    }
+    
     // Enforce max players
     const connectedPlayers = Array.from(this.players.values()).filter(p => p.connected);
     if (connectedPlayers.length >= GAME_CONFIG.MAX_PLAYERS) {
@@ -92,10 +131,10 @@ export class GameStateManager {
     }
 
     // Handle duplicate names by appending a number
-    let finalName = playerName;
+    let finalName = sanitizedName;
     let counter = 2;
     while (Array.from(this.players.values()).some(p => p.name === finalName && p.connected)) {
-      finalName = `${playerName}_${counter}`;
+      finalName = `${sanitizedName}_${counter}`;
       counter++;
     }
 
@@ -152,18 +191,63 @@ export class GameStateManager {
       player.roundsSurvived = 0;
     });
 
+    // Start countdown timer
+    this.startQuestionTimer();
+
     console.log(`Game started - Round ${this.currentRound}`);
     return this.getCurrentQuestion();
+  }
+
+  /**
+   * Start countdown timer for current question
+   */
+  startQuestionTimer() {
+    this.clearQuestionTimer();
+    this.questionStartTime = Date.now();
+
+    if (GAME_CONFIG.AUTO_PROGRESS_ENABLED && GAME_CONFIG.QUESTION_TIME_LIMIT) {
+      this.questionTimer = setTimeout(() => {
+        console.log('Question time expired - auto-resolving');
+        this.resolveRound();
+        
+        // Broadcast timeout event
+        if (this.onTimeout) {
+          this.onTimeout();
+        }
+      }, GAME_CONFIG.QUESTION_TIME_LIMIT);
+    }
+  }
+
+  /**
+   * Clear question timer
+   */
+  clearQuestionTimer() {
+    if (this.questionTimer) {
+      clearTimeout(this.questionTimer);
+      this.questionTimer = null;
+    }
+  }
+
+  /**
+   * Get remaining time for current question
+   */
+  getRemainingTime() {
+    if (!GAME_CONFIG.QUESTION_TIME_LIMIT || !this.questionStartTime) {
+      return null;
+    }
+    const elapsed = Date.now() - this.questionStartTime;
+    const remaining = Math.max(0, GAME_CONFIG.QUESTION_TIME_LIMIT - elapsed);
+    return remaining;
   }
 
   /**
    * Get question for a specific round
    */
   getQuestionForRound(roundNumber) {
-    if (roundNumber <= 0 || roundNumber > this.questions.length) {
+    if (roundNumber <= 0 || roundNumber > this.shuffledQuestions.length) {
       return null;
     }
-    return this.questions[roundNumber - 1];
+    return this.shuffledQuestions[roundNumber - 1];
   }
 
   /**
@@ -220,6 +304,9 @@ export class GameStateManager {
       throw new Error('Cannot resolve: not in QUESTION state');
     }
 
+    // Clear timer
+    this.clearQuestionTimer();
+
     this.state = GAME_STATES.RESOLUTION;
 
     const correctAnswer = this.currentQuestion.correctAnswer;
@@ -271,6 +358,15 @@ export class GameStateManager {
     });
 
     console.log(`Round ${this.currentRound} resolved. Safe segment: ${safeSegment.min} - ${safeSegment.max}`);
+
+    // Auto-progress after display time
+    if (GAME_CONFIG.AUTO_PROGRESS_ENABLED) {
+      setTimeout(() => {
+        if (this.state === GAME_STATES.RESOLUTION && this.onAutoProgress) {
+          this.onAutoProgress();
+        }
+      }, GAME_CONFIG.RESOLUTION_DISPLAY_TIME);
+    }
 
     return {
       correctAnswer,
@@ -338,6 +434,9 @@ export class GameStateManager {
         player.submitted = false;
       });
 
+      // Start timer for new question
+      this.startQuestionTimer();
+
       console.log(`Starting round ${this.currentRound}`);
       return this.getCurrentQuestion();
     }
@@ -362,11 +461,13 @@ export class GameStateManager {
    * End the session and return to IDLE
    */
   endSession() {
+    this.clearQuestionTimer();
     this.state = GAME_STATES.IDLE;
     this.players.clear();
     this.submissions.clear();
     this.currentRound = 0;
     this.currentQuestion = null;
+    this.shuffledQuestions = [];
     
     // Optional: Save session data to JSON
     this.saveSessionData();
@@ -430,7 +531,8 @@ export class GameStateManager {
         maxValue: this.currentQuestion.maxValue,
         unit: this.currentQuestion.unit
       },
-      timeLimit: GAME_CONFIG.QUESTION_TIME_LIMIT
+      timeLimit: GAME_CONFIG.QUESTION_TIME_LIMIT,
+      remainingTime: this.getRemainingTime()
     };
   }
 }

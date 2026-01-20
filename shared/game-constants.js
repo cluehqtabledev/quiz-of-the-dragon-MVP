@@ -12,13 +12,18 @@ export const GAME_STATES = {
   RESULTS: 'RESULTS'
 };
 
-// Phase 1 MVP constraints
+// Phase 2 Final MVP Configuration
 export const GAME_CONFIG = {
   MIN_PLAYERS: 2,
   MAX_PLAYERS: 3,  // MVP supports 2-3, but architecture allows expansion to 8
   TOTAL_ROUNDS: 3,
-  QUESTION_TIME_LIMIT: null,  // null = unlimited for MVP
-  RESOLUTION_DISPLAY_TIME: 5000  // 5 seconds (can be manually skipped)
+  QUESTION_TIME_LIMIT: 30000,  // 30 seconds per question
+  COUNTDOWN_WARNING_TIME: 10000,  // Show warning at 10 seconds
+  RESOLUTION_DISPLAY_TIME: 8000,  // 8 seconds to view results
+  AUTO_PROGRESS_ENABLED: true,  // Auto-advance to next round
+  HEARTBEAT_INTERVAL: 30000,  // 30 seconds WebSocket ping
+  RECONNECT_ATTEMPTS: 3,
+  RECONNECT_DELAY: 2000  // 2 seconds
 };
 
 // WebSocket configuration
