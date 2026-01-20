@@ -12,6 +12,57 @@ let currentQuestion = null;
 let myResult = null;
 let resultTimeout = null;  // Track timeout for auto-clearing result screen
 let isEliminated = false;  // Track if player is eliminated
+let countdownInterval = null;  // Countdown timer interval
+let reconnectAttempts = 0;
+let reconnectDelay = 2000;
+
+// Audio context for sound effects
+const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+
+// Sound effect functions
+function playSound(frequency, duration, type = 'sine') {
+  const oscillator = audioContext.createOscillator();
+  const gainNode = audioContext.createGain();
+  
+  oscillator.connect(gainNode);
+  gainNode.connect(audioContext.destination);
+  
+  oscillator.frequency.value = frequency;
+  oscillator.type = type;
+  
+  gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+  gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + duration);
+  
+  oscillator.start(audioContext.currentTime);
+  oscillator.stop(audioContext.currentTime + duration);
+}
+
+function playConnectSound() {
+  playSound(523.25, 0.2);  // C5
+  setTimeout(() => playSound(659.25, 0.3), 100);  // E5
+}
+
+function playSubmitSound() {
+  playSound(440, 0.15);  // A4
+}
+
+function playSafeSound() {
+  playSound(523.25, 0.2);  // C5
+  setTimeout(() => playSound(659.25, 0.2), 100);  // E5
+  setTimeout(() => playSound(783.99, 0.3), 200);  // G5
+}
+
+function playBurnedSound() {
+  playSound(200, 0.5, 'sawtooth');
+}
+
+function playTickSound() {
+  playSound(800, 0.05);
+}
+
+function playWarningSound() {
+  playSound(300, 0.1, 'square');
+}
 
 // DOM Elements
 const screenConnect = document.getElementById('screen-connect');
@@ -142,17 +193,26 @@ function handleConnect() {
 
     ws.onclose = (event) => {
       console.log('WebSocket closed:', event.code, event.reason);
-      // Only show disconnect screen if we have a playerId (were connected)
-      // and we're not already on the connect screen
+      stopCountdown();
+      
       const currentScreen = document.querySelector('.screen.active');
       const isOnConnectScreen = currentScreen && currentScreen.id === 'screen-connect';
       
       if (playerId && !isOnConnectScreen) {
-        setTimeout(() => {
-          showScreen('connect');
-          connectStatus.textContent = 'Connection lost - please reconnect';
+        // Attempt reconnection
+        if (reconnectAttempts < 3) {
+          reconnectAttempts++;
+          connectStatus.textContent = `Connection lost. Reconnecting... (${reconnectAttempts}/3)`;
+          connectStatus.className = 'status-message warning';
+          
+          setTimeout(() => {
+            handleConnect();
+          }, reconnectDelay);
+        } else {
+          connectStatus.textContent = 'Connection lost. Please refresh and reconnect.';
           connectStatus.className = 'status-message error';
-        }, 100);
+          showScreen('connect');
+        }
       }
       
       ws = null;
@@ -226,9 +286,11 @@ function handleConnectionAck(payload) {
   playerId = payload.playerId;
   playerName = payload.playerName;
   isEliminated = false;  // Reset elimination status on connection
+  reconnectAttempts = 0;  // Reset reconnect counter on successful connection
   
   console.log(`Connected as ${playerName} (${playerId})`);
   
+  playConnectSound();
   document.getElementById('player-display-name').textContent = playerName;
   showScreen('waiting');
 }
@@ -260,7 +322,7 @@ function handleQuestionStart(payload) {
     resultTimeout = null;
   }
   
-  const { roundNumber, question } = payload;
+  const { roundNumber, question, timeLimit } = payload;
   
   // Always show the question - the server will reject submission if player is eliminated
   // This allows eliminated players to still see what's happening
@@ -278,7 +340,72 @@ function handleQuestionStart(payload) {
   updateSliderValue();
 
   btnSubmit.disabled = false;
+  
+  // Start countdown timer if time limit exists
+  if (timeLimit) {
+    startCountdown(timeLimit);
+  } else {
+    document.getElementById('countdown-timer').style.display = 'none';
+  }
+  
   showScreen('answer');
+}
+
+/**
+ * Start countdown timer
+ */
+function startCountdown(timeLimit) {
+  stopCountdown();
+  
+  const timerDisplay = document.getElementById('timer-seconds');
+  const timerCircle = document.querySelector('.timer-circle');
+  const countdownElement = document.getElementById('countdown-timer');
+  
+  countdownElement.style.display = 'block';
+  
+  let remainingTime = timeLimit;
+  const updateTimer = () => {
+    const seconds = Math.ceil(remainingTime / 1000);
+    timerDisplay.textContent = seconds;
+    
+    // Add warning class when 10 seconds left
+    if (remainingTime <= 10000 && remainingTime > 9000) {
+      timerCircle.classList.add('warning');
+      playWarningSound();
+    }
+    
+    // Play tick sound every second when under 10 seconds
+    if (remainingTime <= 10000 && remainingTime % 1000 < 100) {
+      playTickSound();
+    }
+    
+    remainingTime -= 100;
+    
+    if (remainingTime < 0) {
+      stopCountdown();
+      // Auto-submit if not already submitted
+      if (!myResult) {
+        handleSubmitAnswer();
+      }
+    }
+  };
+  
+  updateTimer();
+  countdownInterval = setInterval(updateTimer, 100);
+}
+
+/**
+ * Stop countdown timer
+ */
+function stopCountdown() {
+  if (countdownInterval) {
+    clearInterval(countdownInterval);
+    countdownInterval = null;
+  }
+  const timerCircle = document.querySelector('.timer-circle');
+  if (timerCircle) {
+    timerCircle.classList.remove('warning');
+  }
 }
 
 /**
@@ -329,6 +456,8 @@ function handleSubmitAnswer() {
     }));
 
     btnSubmit.disabled = true;
+    stopCountdown();
+    playSubmitSound();
     
     document.getElementById('submitted-value-display').textContent = `${value} ${currentQuestion.question.unit}`;
     showScreen('submitted');
@@ -352,15 +481,23 @@ function handleRoundResults(payload) {
     resultTimeout = null;
   }
   
-  // Find my result
+  // Find my result - check if I submitted an answer
   myResult = results.find(r => r.playerId === playerId);
   
   if (myResult) {
+    // Play sound effect based on result
+    if (myResult.isSafe) {
+      playSafeSound();
+    } else {
+      playBurnedSound();
+      isEliminated = true;  // Track elimination
+    }
+    
     document.getElementById('result-title').textContent = 
-      myResult.isSafe ? '✓ YOU ARE SAFE!' : '✗ YOU ARE BURNED!';
+      myResult.isSafe ? 'YOU ARE SAFE!' : 'YOU ARE BURNED!';
     
     const resultBadge = document.getElementById('result-badge');
-    resultBadge.textContent = myResult.isSafe ? '✓ SAFE' : '✗ BURNED';
+    resultBadge.textContent = myResult.isSafe ? 'SAFE' : 'BURNED';
     resultBadge.className = `result-badge ${myResult.isSafe ? 'safe' : 'burned'}`;
     
     document.getElementById('result-your-answer').textContent = 
@@ -371,19 +508,15 @@ function handleRoundResults(payload) {
       `${safeSegment.min.toFixed(0)} - ${safeSegment.max.toFixed(0)} ${currentQuestion.question.unit}`;
     
     showScreen('result');
-    
-    // Auto-return to waiting after 5 seconds (will be cleared if game ends or new question starts)
-    resultTimeout = setTimeout(() => {
-      console.log('Result timeout - returning to waiting');
-      showScreen('waiting');
-      document.getElementById('waiting-text').textContent = 'Waiting for next round...';
-      resultTimeout = null;
-    }, 5000);
   } else {
-    // Player didn't submit or not found in results
-    console.warn('Player not found in round results');
+    // Player was eliminated or didn't submit - show waiting screen
+    console.log('Player did not submit or was already eliminated');
+    if (isEliminated) {
+      document.getElementById('waiting-text').textContent = 'You have been eliminated. Watching remaining rounds...';
+    } else {
+      document.getElementById('waiting-text').textContent = 'Waiting for next round...';
+    }
     showScreen('waiting');
-    document.getElementById('waiting-text').textContent = 'Waiting for next round...';
   }
 }
 

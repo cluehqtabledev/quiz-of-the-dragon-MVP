@@ -6,6 +6,7 @@
 let currentGameState = null;
 let currentQuestion = null;
 let currentResults = null;
+let countdownInterval = null;
 
 // DOM screen elements
 const screenLobby = document.getElementById('screen-lobby');
@@ -118,11 +119,63 @@ function showQuestionScreen(data) {
   document.getElementById('range-max').textContent = data.question.maxValue;
   document.getElementById('range-unit').textContent = data.question.unit;
 
+  // Start countdown if time limit exists
+  if (data.timeLimit) {
+    startCountdown(data.timeLimit);
+  } else {
+    document.getElementById('countdown-display').style.display = 'none';
+  }
+
   // Render wedge visualization
   renderWedgeDisplay(data.question.minValue, data.question.maxValue, currentGameState.players.length);
 
   // Initialize submission indicators
   updateSubmissionIndicators(currentGameState.players);
+}
+
+/**
+ * Start countdown timer
+ */
+function startCountdown(timeLimit) {
+  stopCountdown();
+  
+  const countdownDisplay = document.getElementById('countdown-display');
+  const countdownSeconds = document.getElementById('countdown-seconds');
+  
+  countdownDisplay.style.display = 'block';
+  
+  let remainingTime = timeLimit;
+  const updateTimer = () => {
+    const seconds = Math.ceil(remainingTime / 1000);
+    countdownSeconds.textContent = seconds;
+    
+    if (remainingTime <= 10000) {
+      countdownDisplay.classList.add('warning');
+    }
+    
+    remainingTime -= 100;
+    
+    if (remainingTime < 0) {
+      stopCountdown();
+    }
+  };
+  
+  updateTimer();
+  countdownInterval = setInterval(updateTimer, 100);
+}
+
+/**
+ * Stop countdown timer
+ */
+function stopCountdown() {
+  if (countdownInterval) {
+    clearInterval(countdownInterval);
+    countdownInterval = null;
+  }
+  const countdownDisplay = document.getElementById('countdown-display');
+  if (countdownDisplay) {
+    countdownDisplay.classList.remove('warning');
+  }
 }
 
 /**

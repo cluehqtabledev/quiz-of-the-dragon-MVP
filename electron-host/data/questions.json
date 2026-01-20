@@ -54,5 +54,124 @@
     "maxValue": 15000,
     "correctAnswer": 10080,
     "unit": "minutes"
+  },
+  {
+    "text": "What is the height of Mount Everest in meters?",
+    "minValue": 7000,
+    "maxValue": 10000,
+    "correctAnswer": 8849,
+    "unit": "meters"
+  },
+  {
+    "text": "How many teeth does an adult human typically have?",
+    "minValue": 20,
+    "maxValue": 40,
+    "correctAnswer": 32,
+    "unit": "teeth"
+  },
+  {
+    "text": "What is the freezing point of water in Fahrenheit?",
+    "minValue": 0,
+    "maxValue": 50,
+    "correctAnswer": 32,
+    "unit": "°F"
+  },
+  {
+    "text": "How many keys are on a standard piano?",
+    "minValue": 50,
+    "maxValue": 100,
+    "correctAnswer": 88,
+    "unit": "keys"
+  },
+  {
+    "text": "In what year did the Titanic sink?",
+    "minValue": 1900,
+    "maxValue": 1920,
+    "correctAnswer": 1912,
+    "unit": ""
+  },
+  {
+    "text": "How many players are on a soccer team on the field?",
+    "minValue": 5,
+    "maxValue": 15,
+    "correctAnswer": 11,
+    "unit": "players"
+  },
+  {
+    "text": "What is the average human body temperature in Celsius?",
+    "minValue": 30,
+    "maxValue": 42,
+    "correctAnswer": 37,
+    "unit": "°C"
+  },
+  {
+    "text": "How many continents are there on Earth?",
+    "minValue": 4,
+    "maxValue": 10,
+    "correctAnswer": 7,
+    "unit": "continents"
+  },
+  {
+    "text": "What percentage of the human body is water?",
+    "minValue": 40,
+    "maxValue": 80,
+    "correctAnswer": 60,
+    "unit": "%"
+  },
+  {
+    "text": "How many seconds are in an hour?",
+    "minValue": 2000,
+    "maxValue": 5000,
+    "correctAnswer": 3600,
+    "unit": "seconds"
+  },
+  {
+    "text": "What is the average lifespan of a domestic cat in years?",
+    "minValue": 8,
+    "maxValue": 20,
+    "correctAnswer": 15,
+    "unit": "years"
+  },
+  {
+    "text": "How many legs does a spider have?",
+    "minValue": 4,
+    "maxValue": 12,
+    "correctAnswer": 8,
+    "unit": "legs"
+  },
+  {
+    "text": "In what year did humans first land on the Moon?",
+    "minValue": 1960,
+    "maxValue": 1975,
+    "correctAnswer": 1969,
+    "unit": ""
+  },
+  {
+    "text": "How many stripes are on the American flag?",
+    "minValue": 8,
+    "maxValue": 20,
+    "correctAnswer": 13,
+    "unit": "stripes"
+  },
+  {
+    "text": "What is the melting point of ice in Celsius?",
+    "minValue": -10,
+    "maxValue": 10,
+    "correctAnswer": 0,
+    "unit": "°C"
+  },
+  {
+    "text": "How many zeros are in one million?",
+    "minValue": 3,
+    "maxValue": 9,
+    "correctAnswer": 6,
+    "unit": "zeros"
+  },
+  {
+    "text": "What is the normal atmospheric pressure at sea level in kPa?",
+    "minValue": 80,
+    "maxValue": 120,
+    "correctAnswer": 101,
+    "unit": "kPa"
   }
 ]

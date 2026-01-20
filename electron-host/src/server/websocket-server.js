@@ -5,7 +5,7 @@
 
 import { WebSocketServer } from 'ws';
 import { CLIENT_EVENTS, SERVER_EVENTS } from '../../../shared/events.js';
-import { WS_CONFIG } from '../../../shared/game-constants.js';
+import { WS_CONFIG, GAME_CONFIG, GAME_STATES } from '../../../shared/game-constants.js';
 import { GameStateManager } from './game-state-manager.js';
 
 export class GameWebSocketServer {
@@ -13,6 +13,12 @@ export class GameWebSocketServer {
     this.wss = null;
     this.gameState = new GameStateManager();
     this.clients = new Map();  // playerId -> WebSocket connection
+    this.heartbeatIntervals = new Map();  // playerId -> interval ID
+    this.rateLimiter = new Map();  // playerId -> {lastSubmit: timestamp, count: number}
+    
+    // Set up auto-progress callbacks
+    this.gameState.onAutoProgress = () => this.handleAutoProgress();
+    this.gameState.onTimeout = () => this.handleQuestionTimeout();
   }
 
   /**
@@ -28,6 +34,12 @@ export class GameWebSocketServer {
 
     this.wss.on('connection', (ws) => {
       console.log('New connection received');
+      
+      // Set up WebSocket ping/pong for connection monitoring
+      ws.isAlive = true;
+      ws.on('pong', () => {
+        ws.isAlive = true;
+      });
 
       ws.on('message', (data) => {
         try {
@@ -46,6 +58,58 @@ export class GameWebSocketServer {
       ws.on('error', (error) => {
         console.error('WebSocket error:', error);
       });
+    });
+    
+    // Start heartbeat check
+    this.startHeartbeat();
+  }
+  
+  /**
+   * Start WebSocket heartbeat mechanism
+   */
+  startHeartbeat() {
+    setInterval(() => {
+      this.wss.clients.forEach((ws) => {
+        if (ws.isAlive === false) {
+          console.log('Terminating inactive connection');
+          return ws.terminate();
+        }
+        
+        ws.isAlive = false;
+        ws.ping();
+      });
+    }, GAME_CONFIG.HEARTBEAT_INTERVAL);
+  }
+  
+  /**
+   * Handle auto-progression to next round
+   */
+  handleAutoProgress() {
+    const questionData = this.gameState.getCurrentQuestion();
+    if (questionData) {
+      // Broadcast new question
+      this.broadcast({
+        type: SERVER_EVENTS.QUESTION_START,
+        payload: questionData
+      });
+    } else {
+      // Game ended, broadcast final results
+      const results = this.gameState.getFinalResults();
+      this.broadcast({
+        type: SERVER_EVENTS.GAME_END,
+        payload: results
+      });
+    }
+  }
+  
+  /**
+   * Handle question timeout
+   */
+  handleQuestionTimeout() {
+    const results = this.gameState.resolveRound();
+    this.broadcast({
+      type: SERVER_EVENTS.ROUND_RESULTS,
+      payload: results
     });
   }
 
@@ -118,6 +182,21 @@ export class GameWebSocketServer {
   handleSubmitAnswer(ws, payload) {
     try {
       const { playerId, value, timestamp } = payload;
+      
+      // Rate limiting - max 5 submissions per second
+      const now = Date.now();
+      const rateLimit = this.rateLimiter.get(playerId) || { lastSubmit: 0, count: 0 };
+      
+      if (now - rateLimit.lastSubmit < 1000) {
+        rateLimit.count++;
+        if (rateLimit.count > 5) {
+          throw new Error('Too many requests. Please slow down.');
+        }
+      } else {
+        rateLimit.count = 1;
+        rateLimit.lastSubmit = now;
+      }
+      this.rateLimiter.set(playerId, rateLimit);
       
       if (typeof value !== 'number' || isNaN(value)) {
         throw new Error('Invalid answer value');
@@ -305,6 +384,32 @@ export class GameWebSocketServer {
 
   getGameState() {
     return this.gameState.getGameState();
+  }
+
+  /**
+   * Handle auto-progression after resolution display time
+   */
+  handleAutoProgress() {
+    console.log('Auto-progressing to next round');
+    this.continueGame();
+  }
+
+  /**
+   * Handle question timeout
+   */
+  handleQuestionTimeout() {
+    console.log('Question time expired');
+    
+    // Only resolve if still in QUESTION state (prevent double resolution)
+    if (this.gameState.state === GAME_STATES.QUESTION) {
+      this.broadcast({
+        type: SERVER_EVENTS.QUESTION_TIMEOUT,
+        payload: { message: 'Time expired' }
+      });
+      this.broadcastRoundResults(this.gameState.resolveRound());
+    } else {
+      console.log('Round already resolved, ignoring timeout');
+    }
   }
 
   /**
