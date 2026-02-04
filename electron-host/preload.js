@@ -8,9 +8,8 @@ const { contextBridge, ipcRenderer } = require('electron');
 // Expose host control API
 contextBridge.exposeInMainWorld('hostAPI', {
   startSession: () => ipcRenderer.invoke('host:start-session'),
-  startGame: () => ipcRenderer.invoke('host:start-game'),
-  resolveRound: () => ipcRenderer.invoke('host:resolve-round'),
-  continueGame: () => ipcRenderer.invoke('host:continue-game'),
+  beginGame: () => ipcRenderer.invoke('host:begin-game'),
+  skipBreak: () => ipcRenderer.invoke('host:skip-break'),
   endSession: () => ipcRenderer.invoke('host:end-session'),
   getState: () => ipcRenderer.invoke('host:get-state'),
   
@@ -19,15 +18,18 @@ contextBridge.exposeInMainWorld('hostAPI', {
     ipcRenderer.on('game-state-update', (event, state) => callback(state));
   },
   
-  onQuestionStart: (callback) => {
-    ipcRenderer.on('question-start', (event, data) => callback(data));
+  // Listen to session state updates
+  onSessionStateUpdate: (callback) => {
+    ipcRenderer.on('session-state-update', (event, state) => callback(state));
   },
   
+  // Phase 4: Animation triggers
+  onAnimationTrigger: (callback) => {
+    ipcRenderer.on('animation-trigger', (event, data) => callback(data));
+  },
+  
+  // Phase 4: Round results for answer line
   onRoundResults: (callback) => {
     ipcRenderer.on('round-results', (event, data) => callback(data));
-  },
-  
-  onGameEnd: (callback) => {
-    ipcRenderer.on('game-end', (event, data) => callback(data));
   }
 });

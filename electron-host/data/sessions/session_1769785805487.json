@@ -1,0 +1,169 @@
+{
+  "sessionId": "session_1769785805487",
+  "startTime": 1769785805487,
+  "endTime": 1769785922611,
+  "players": [
+    [
+      "player_1769785791835_grhrjuc0w",
+      {
+        "id": "player_1769785791835_grhrjuc0w",
+        "name": "ali",
+        "deviceId": "device_1769785791834",
+        "segmentIndex": 0,
+        "connected": true,
+        "eliminated": false
+      }
+    ],
+    [
+      "player_1769785795339_4z9f6rrsl",
+      {
+        "id": "player_1769785795339_4z9f6rrsl",
+        "name": "jali",
+        "deviceId": "device_1769785795338",
+        "segmentIndex": 1,
+        "connected": true,
+        "eliminated": false
+      }
+    ],
+    [
+      "player_1769785797564_97ii777u1",
+      {
+        "id": "player_1769785797564_97ii777u1",
+        "name": "kali",
+        "deviceId": "device_1769785797564",
+        "segmentIndex": 2,
+        "connected": true,
+        "eliminated": false
+      }
+    ]
+  ],
+  "gameHistory": [],
+  "economyHistory": [],
+  "events": [],
+  "duration": 117124,
+  "finalStats": {
+    "totalTime": 1.9519666666666666,
+    "gamesPlayed": 4,
+    "bankTotal": 325,
+    "playerBalances": {
+      "player_1769785791835_grhrjuc0w": 150,
+      "player_1769785795339_4z9f6rrsl": 100,
+      "player_1769785797564_97ii777u1": 75
+    },
+    "gameHistory": [
+      {
+        "gameId": "MEMORY_JOUSTING",
+        "gameName": "Memory Jousting",
+        "timestamp": 1769785818283,
+        "elapsedTime": 0.21306666666666665
+      },
+      {
+        "gameId": "SPELL_WEAVING",
+        "gameName": "Spell Weaving",
+        "timestamp": 1769785824565,
+        "elapsedTime": 0.3178666666666667
+      },
+      {
+        "gameId": "HOLY_HAND_GRENADE",
+        "gameName": "Holy Hand Grenade",
+        "timestamp": 1769785832342,
+        "elapsedTime": 0.44745
+      },
+      {
+        "gameId": "QUIZ_OF_THE_DRAGON",
+        "gameName": "Quiz of the Dragon",
+        "timestamp": 1769785870874,
+        "elapsedTime": 0.5658333333333333
+      }
+    ],
+    "finalStandings": [
+      {
+        "playerId": "player_1769785791835_grhrjuc0w",
+        "playerName": "ali",
+        "coins": 150,
+        "bankContribution": 150
+      },
+      {
+        "playerId": "player_1769785795339_4z9f6rrsl",
+        "playerName": "jali",
+        "coins": 100,
+        "bankContribution": 100
+      },
+      {
+        "playerId": "player_1769785797564_97ii777u1",
+        "playerName": "kali",
+        "coins": 75,
+        "bankContribution": 75
+      }
+    ]
+  },
+  "economyState": {
+    "playerCoins": [
+      [
+        "player_1769785791835_grhrjuc0w",
+        150
+      ],
+      [
+        "player_1769785795339_4z9f6rrsl",
+        100
+      ],
+      [
+        "player_1769785797564_97ii777u1",
+        75
+      ]
+    ],
+    "sharedBank": 325,
+    "transactionHistory": [
+      {
+        "playerId": "player_1769785791835_grhrjuc0w",
+        "amount": 150,
+        "reason": "Quiz of the Dragon - Rank 1",
+        "timestamp": 1769785870869,
+        "banked": true
+      },
+      {
+        "playerId": "player_1769785795339_4z9f6rrsl",
+        "amount": 100,
+        "reason": "Quiz of the Dragon - Rank 2",
+        "timestamp": 1769785870871,
+        "banked": true
+      },
+      {
+        "playerId": "player_1769785797564_97ii777u1",
+        "amount": 75,
+        "reason": "Quiz of the Dragon - Rank 3",
+        "timestamp": 1769785870871,
+        "banked": true
+      }
+    ],
+    "summary": {
+      "bankTotal": 325,
+      "playerBalances": {
+        "player_1769785791835_grhrjuc0w": 150,
+        "player_1769785795339_4z9f6rrsl": 100,
+        "player_1769785797564_97ii777u1": 75
+      },
+      "totalPlayerCoins": 325,
+      "totalCoinsInSystem": 650,
+      "transactionCount": 3
+    }
+  },
+  "roleState": {
+    "rolesAssigned": true,
+    "blackKnightId": "player_1769785795339_4z9f6rrsl",
+    "playerRoles": [
+      [
+        "player_1769785791835_grhrjuc0w",
+        "REGULAR"
+      ],
+      [
+        "player_1769785795339_4z9f6rrsl",
+        "BLACK_KNIGHT"
+      ],
+      [
+        "player_1769785797564_97ii777u1",
+        "REGULAR"
+      ]
+    ]
+  }
+}

@@ -8,8 +8,30 @@
 </head>
 <body class="projector">
   <div class="projector-container">
-    
-    <!-- IDLE / LOBBY Screen -->
+        <!-- ROUND TABLE Screen (Phase 4) -->
+    <div id="screen-round-table" class="screen active">
+      <div class="round-table-content">
+        <h1 class="table-title">🐉 THE ROUND TABLE 🐉</h1>
+        <div id="round-table-svg-container" class="table-svg-container">
+          <!-- Round Table SVG will be rendered here -->
+        </div>
+        <div id="table-info" class="table-info">
+          <div class="info-panel">
+            <span class="info-label">Current Game:</span>
+            <span id="current-game-name" class="info-value">Waiting...</span>
+          </div>
+          <div class="info-panel">
+            <span class="info-label">Bank Total:</span>
+            <span id="bank-total-display" class="info-value">0 🪙</span>
+          </div>
+          <div class="info-panel">
+            <span class="info-label">Session Time:</span>
+            <span id="session-time-display" class="info-value">0:00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+        <!-- IDLE / LOBBY Screen -->
     <div id="screen-lobby" class="screen">
       <div class="lobby-content">
         <h1 class="game-title">🐉 QUIZ OF THE DRAGON</h1>
@@ -80,6 +102,6 @@
 
   </div>
 
-  <script src="projector.js"></script>
+  <script type="module" src="projector.js"></script>
 </body>
 </html>

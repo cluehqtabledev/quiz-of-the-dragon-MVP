@@ -46,6 +46,57 @@
       </div>
     </div>
 
+    <!-- Role Reveal Screen -->
+    <div id="screen-role" class="screen">
+      <div class="role-content">
+        <h2 class="role-title" id="role-title">Your Role</h2>
+        <div class="role-card" id="role-card">
+          <div class="role-icon" id="role-icon">🐉</div>
+          <h3 class="role-name" id="role-name">Knight</h3>
+          <p class="role-description" id="role-description">Your role description appears here</p>
+        </div>
+        <p class="role-hint">Get ready for the Round Table...</p>
+      </div>
+    </div>
+
+    <!-- Break Phase Screen -->
+    <div id="screen-break" class="screen">
+      <div class="break-content">
+        <h2>Break Time</h2>
+        <div class="break-timer" id="break-timer">
+          <span id="break-minutes">5</span>:<span id="break-seconds">00</span>
+        </div>
+        <div class="break-info">
+          <div class="info-item">
+            <span class="info-label">Your Coins:</span>
+            <span class="info-value" id="break-coins">0</span> 🪙
+          </div>
+          <div class="info-item">
+            <span class="info-label">Bank Total:</span>
+            <span class="info-value" id="break-bank">0</span> 🏦
+          </div>
+        </div>
+        
+        <!-- Hints Section -->
+        <div class="break-section">
+          <h3 class="section-title">💡 Hints</h3>
+          <div id="hints-list" class="items-list">
+            <!-- Hints will be populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Sabotages Section -->
+        <div class="break-section">
+          <h3 class="section-title">⚔️ Sabotages</h3>
+          <div id="sabotages-list" class="items-list">
+            <!-- Sabotages will be populated dynamically -->
+          </div>
+        </div>
+
+        <p class="break-message">Next game starting soon...</p>
+      </div>
+    </div>
+
     <!-- Question Screen -->
     <div id="screen-answer" class="screen">
       <div class="answer-content">
@@ -113,6 +164,7 @@
           <p>Your answer: <strong id="result-your-answer"></strong></p>
           <p>Correct answer: <strong id="result-correct-answer"></strong></p>
           <p>Safe segment: <strong id="result-safe-segment"></strong></p>
+          <p id="result-distance" style="display:none; color:#FFD700; margin-top:10px; font-size:0.9rem;"></p>
         </div>
       </div>
     </div>
@@ -126,6 +178,84 @@
           <p id="final-rounds-survived" class="stat-value">0</p>
         </div>
         <div id="final-rank" class="rank-display"></div>
+      </div>
+    </div>
+
+    <!-- Memory Jousting Screen -->
+    <div id="screen-memory-jousting" class="screen">
+      <div class="memory-content">
+        <h2 id="memory-title">Memory Jousting</h2>
+        <div id="countdown-timer-memory" class="countdown-timer" style="display:none;">
+          <div class="timer-circle">
+            <span id="timer-seconds-memory">30</span>s
+          </div>
+        </div>
+        <p id="memory-instructions">Watch the sequence!</p>
+        <div id="memory-sequence-display" class="sequence-display"></div>
+        <div id="memory-input-grid" class="segment-grid" style="display:none;">
+          <button class="segment-btn" data-segment="0">1</button>
+          <button class="segment-btn" data-segment="1">2</button>
+          <button class="segment-btn" data-segment="2">3</button>
+          <button class="segment-btn" data-segment="3">4</button>
+          <button class="segment-btn" data-segment="4">5</button>
+          <button class="segment-btn" data-segment="5">6</button>
+          <button class="segment-btn" data-segment="6">7</button>
+          <button class="segment-btn" data-segment="7">8</button>
+        </div>
+        <p id="memory-feedback" class="feedback-text"></p>
+        <button id="btn-memory-submit" class="btn btn-submit" style="display:none;">Submit Sequence</button>
+      </div>
+    </div>
+
+    <!-- Holy Hand Grenade Screen -->
+    <div id="screen-grenade" class="screen">
+      <div class="grenade-content">
+        <h2>Holy Hand Grenade</h2>
+        <div id="countdown-timer-grenade" class="countdown-timer" style="display:none;">
+          <div class="timer-circle">
+            <span id="timer-seconds-grenade">30</span>s
+          </div>
+        </div>
+        <div id="grenade-status" class="grenade-status">
+          <p id="grenade-holder-text">Waiting...</p>
+          <div id="grenade-icon" class="grenade-icon">💣</div>
+          <p id="grenade-timer" class="grenade-timer"></p>
+        </div>
+        <div id="grenade-actions" style="display:none;">
+          <p>You have the grenade!</p>
+          <button id="btn-pass-grenade" class="btn btn-danger">Pass Grenade</button>
+          <select id="grenade-target-select" class="target-select">
+            <option value="">Select player...</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Spell Weaving Screen -->
+    <div id="screen-spell" class="screen">
+      <div class="spell-content">
+        <h2>Spell Weaving</h2>
+        <div id="countdown-timer" class="countdown-timer" style="display:none;">
+          <div class="timer-circle">
+            <span id="timer-seconds-spell">30</span>s
+          </div>
+        </div>
+        <p id="spell-name">Cast the spell!</p>
+        <canvas id="spell-pattern-canvas" class="spell-canvas"></canvas>
+        <div id="spell-display" class="spell-display"></div>
+        <p id="spell-instructions">Tap segments in order</p>
+        <div id="spell-input-grid" class="segment-grid" style="display:none;">
+          <button class="spell-segment-btn" data-segment="0">1</button>
+          <button class="spell-segment-btn" data-segment="1">2</button>
+          <button class="spell-segment-btn" data-segment="2">3</button>
+          <button class="spell-segment-btn" data-segment="3">4</button>
+          <button class="spell-segment-btn" data-segment="4">5</button>
+          <button class="spell-segment-btn" data-segment="5">6</button>
+          <button class="spell-segment-btn" data-segment="6">7</button>
+          <button class="spell-segment-btn" data-segment="7">8</button>
+        </div>
+        <p id="spell-feedback" class="feedback-text"></p>
+        <button id="btn-spell-submit" class="btn btn-submit" style="display:none;">Cast Spell</button>
       </div>
     </div>
 

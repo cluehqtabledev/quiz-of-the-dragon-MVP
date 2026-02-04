@@ -1,0 +1,95 @@
+{
+  "sessionId": "session_1769628140178",
+  "startTime": 1769628140178,
+  "endTime": 1769628179157,
+  "players": [
+    [
+      "player_1769627055912_vdcsnkhas",
+      {
+        "id": "player_1769627055912_vdcsnkhas",
+        "name": "dfd",
+        "deviceId": "device_1769627055911",
+        "segmentIndex": 1,
+        "connected": true,
+        "eliminated": false
+      }
+    ],
+    [
+      "player_1769627826691_jum8bq3me",
+      {
+        "id": "player_1769627826691_jum8bq3me",
+        "name": "werd",
+        "deviceId": "device_1769627826691",
+        "segmentIndex": 2,
+        "connected": true,
+        "eliminated": false
+      }
+    ]
+  ],
+  "gameHistory": [],
+  "economyHistory": [],
+  "events": [],
+  "duration": 38979,
+  "finalStats": {
+    "totalTime": 0.12606666666666666,
+    "gamesPlayed": 0,
+    "bankTotal": 0,
+    "playerBalances": {
+      "player_1769627055912_vdcsnkhas": 0,
+      "player_1769627826691_jum8bq3me": 0
+    },
+    "gameHistory": [],
+    "finalStandings": [
+      {
+        "playerId": "player_1769627055912_vdcsnkhas",
+        "playerName": "dfd",
+        "coins": 0,
+        "bankContribution": 0
+      },
+      {
+        "playerId": "player_1769627826691_jum8bq3me",
+        "playerName": "werd",
+        "coins": 0,
+        "bankContribution": 0
+      }
+    ]
+  },
+  "economyState": {
+    "playerCoins": [
+      [
+        "player_1769627055912_vdcsnkhas",
+        0
+      ],
+      [
+        "player_1769627826691_jum8bq3me",
+        0
+      ]
+    ],
+    "sharedBank": 0,
+    "transactionHistory": [],
+    "summary": {
+      "bankTotal": 0,
+      "playerBalances": {
+        "player_1769627055912_vdcsnkhas": 0,
+        "player_1769627826691_jum8bq3me": 0
+      },
+      "totalPlayerCoins": 0,
+      "totalCoinsInSystem": 0,
+      "transactionCount": 0
+    }
+  },
+  "roleState": {
+    "rolesAssigned": true,
+    "blackKnightId": "player_1769627826691_jum8bq3me",
+    "playerRoles": [
+      [
+        "player_1769627055912_vdcsnkhas",
+        "REGULAR"
+      ],
+      [
+        "player_1769627826691_jum8bq3me",
+        "BLACK_KNIGHT"
+      ]
+    ]
+  }
+}

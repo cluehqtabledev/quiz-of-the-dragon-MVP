@@ -1,19 +1,100 @@
-Quiz of the Dragon - Phase 1 MVP
+Quiz of the Dragon - Round Table Edition
 
-A multiplayer tabletop quiz game built with Electron and WebSockets.
+A multiplayer tabletop game system built with Electron and WebSockets, featuring the iconic Round Table, 4 distinct mini-games, player roles, hints, sabotages, and a dynamic economy system.
 
-Phase 1 Scope
+Current Status: Phase 4 COMPLETE
 
-This is a prototype/MVP designed to validate:
-- Real-time multiplayer communication
-- Game state synchronization
-- Overall architecture
+All 4 mini-games are now fully playable with complete tablet UIs and server logic.
 
-NOT included in Phase 1:
-- Production polish
-- Advanced animations
-- Cloud services
-- Authentication
+Phase 4 Features
+
+Four Complete Mini-Games
+1. Quiz of the Dragon - Estimation game with 8 questions, 20-second timer
+2. Memory Jousting - Sequence memory game with increasing difficulty (3 to 6 segments)
+3. Holy Hand Grenade - Hot-potato style game with random explosions
+4. Spell Weaving - Pattern tracing game with 8 predefined spells
+
+Economy System
+- Individual player coins earned through gameplay
+- Shared team bank for strategic pooling
+- Coin choice after each game: Keep or Bank
+
+Break Phase Features
+- 5-minute breaks between games
+- 4 Hints Available:
+  - REVEAL_ANSWER (15 coins) - See correct answer in Quiz
+  - EXTRA_TIME (10 coins) - Get +10 seconds in Quiz
+  - ELIMINATE_WRONG (20 coins) - Remove 2 wrong options in Quiz
+  - PEEK_OTHERS (25 coins) - See other players' submissions in Quiz
+- 4 Sabotages Available:
+  - SWAP_ANSWER (20 coins) - Swap your answer with target's in Quiz
+  - FREEZE_PLAYER (15 coins) - Target cannot submit for 1 round
+  - SCRAMBLE_UI (10 coins) - Scramble target's interface
+  - STEAL_COINS (30 coins) - Steal 25 coins if target answers correctly
+
+Role System
+- Random Black Knight assignment with secret advantages
+- Role reveal screens at game start
+- Special abilities for roleplay
+
+Round Table Visualization
+- Circular 8-segment SVG board on projector
+- Answer line visualization
+- Ring of fire countdown
+- Dragon fire sweep animations
+- Real-time segment updates (green/red)
+- Game-specific animations (grenade, spell patterns)
+
+Session Management
+- 60-minute sessions with automatic game cycling
+- Random game selection (no repeats until all played)
+- Leaderboard with file-based persistence
+- Session history saved for every game
+- Active player tracking
+
+Phase Evolution
+
+Phase 1 (MVP)
+- Basic Quiz of the Dragon gameplay
+- WebSocket multiplayer
+- Host panel + projector
+
+Phase 2
+- Ring-of-fire countdown animations
+- Dragon fire sweep visuals
+- Enhanced question mechanics
+
+Phase 3
+- 8 questions per game
+- 20-second timers
+- Answer Line visualization
+- Distance-based scoring
+
+Phase 4 COMPLETE
+- Round Table Framework - Full session orchestration
+- 4 Playable Mini-Games - All with complete UIs
+- Hints and Sabotages - 8 power-ups total
+- Economy System - Coins, bank, purchases
+- Break Phases - Strategic intermissions
+- Role System - Black Knight mechanics
+- Advanced Visualizations - Projector animations
+- Game Cycling - Randomized selection
+- Session Persistence - History and leaderboards
+
+Phase 5 (Next)
+- Professional audio files
+- Visual polish and animations
+- Automated testing suite
+- Configuration UI
+- Accessibility features
+- Production deployment prep
+
+Documentation
+
+- QUICK_START_TESTING.md - 5-minute test of all 4 games
+- PHASE_4_ARCHITECTURE.md - System architecture overview
+- MILESTONE_4_DELIVERY.md - Phase 4 documentation
+- MILESTONE_1_DELIVERY.md - Phase 1 documentation
 
 Requirements
 
@@ -22,7 +103,7 @@ Requirements
 - Browser-enabled devices for tablets (Raspberry Pi touchscreens, tablets, or any device with a web browser)
 - All devices must be on the same local network
 
-Setup Instructions
+Quick Start
 
 1. Install Dependencies (Electron Host)
 
@@ -61,7 +142,7 @@ On each tablet/player device:
 3. Open index.html in the browser
 4. Enter player name
 5. Enter the host's IP address (e.g., 192.168.1.100)
-6. Click Connect
+6. Click "Connect to Game"
 
 Serving tablet-ui locally (optional):
 
@@ -72,57 +153,130 @@ python -m http.server 8000
 
 Then on tablets, navigate to: http://YOUR_IP:8000
 
-How to Play
+How to Play (Phase 4)
 
 Host Controls
 
-1. Start Session - Allows players to connect
-2. Start Game - Begins the first question (requires 2+ players)
-3. Resolve Round - Calculates and displays results after players submit answers
-4. Continue - Advances to next round or shows final results
-5. End Session - Ends the game and returns to idle state
+1. Start Session - Opens lobby for player connections
+2. Begin Game - Assigns roles and starts first mini-game (requires 2+ players)
+3. Skip Break - Skips break phase to start next game immediately
+4. End Session - Terminates current session and shows final stats
 
-Gameplay Flow
+Complete Session Flow
 
-1. Host starts a session
-2. Players connect from tablets
-3. Host starts the game when ready
-4. Question appears on projector and tablets
-5. Players submit numerical guesses using slider
-6. Host resolves the round
-7. System calculates which segment contains the correct answer
-8. Players in the safe segment survive; others are "burned"
-9. Results displayed
-10. Continue to next round or view final results
+1. Lobby Phase
+   - Host starts session
+   - Players connect from tablets
+   - Players see waiting screen
 
----
+2. Role Assignment
+   - System randomly selects one Black Knight
+   - Role reveal screens shown on tablets for 5 seconds
+   - Players automatically accept roles
+
+3. First Mini-Game (Quiz of the Dragon)
+   - 6 questions with 20-second timers
+   - Players submit numerical answers
+   - Black Knight secretly sees correct answer
+   - Results calculated based on answer distance
+   - Coins awarded (10-150 per player based on rank)
+   - Coins auto-banked to shared pool
+
+4. Break Phase
+   - 5-minute countdown
+   - Players see their coins and bank total
+   - Hints/sabotages purchasable here
+   - Auto-advances or host can skip
+
+5. Additional Mini-Games
+   - System selects next game based on remaining time
+   - Repeat game to break cycle
+
+6. Session End
+   - Final statistics displayed
+   - Player coin totals
+   - Bank total
+   - Game history
+   - Session resets to lobby
+
+Gameplay Details
+
+Quiz of the Dragon
+- Questions: 6 per game
+- Timer: 20 seconds per question
+- Mechanics: Numerical estimation
+- Black Knight Advantage: Sees correct answer privately
+- Coin Rewards: 
+  - 1st place: 150 coins
+  - 2nd place: 100 coins
+  - 3rd place: 75 coins
+  - 4th place: 50 coins
+  - 5th place: 25 coins
+  - 6th place: 10 coins
+- Banking: All earned coins auto-deposit to team bank
+
+Memory Jousting
+- 4 rounds with increasing difficulty
+- Sequence lengths: 3, 4, 5, 6 segments
+- Players must memorize and repeat segment sequences
+- Perfect match required for points
+
+Holy Hand Grenade
+- 3 rounds of hot-potato gameplay
+- Random explosion timer (15-30 seconds)
+- Players pass grenade to eliminate opponents
+- Survival earns points
+
+Spell Weaving
+- 5 spells with varying patterns
+- Pattern lengths: 4 to 8 segments
+- Players trace spell patterns on canvas
+- Accuracy-based scoring (80%+ for max points)
+
+Round Table Visualization
+- 8 segments in circular layout
+- Players assigned to segments on connection
+- Segments highlight during gameplay
+- Animations: Ring-of-fire, dragon sweep, grenade pass, spell patterns
+- Center displays bank total
 
 Project Structure
 
 QuizOfTheDragon-MVP/
-  electron-host/ (Electron app for host and projector)
-    main.js (Electron main process)
-    preload.js (Context bridge)
+  electron-host/
+    main.js
+    preload.js
     package.json
     src/
       server/
-        websocket-server.js (WebSocket server)
-        game-state-manager.js (Authoritative game state)
+        round-table-websocket-server.js
+        session-manager.js
+        break-phase-manager.js
+        coin-manager.js
+        leaderboard-manager.js
+        role-manager.js
+        games/
+          mini-game-interface.js
+          quiz-of-the-dragon.js
+          memory-jousting.js
+          holy-hand-grenade.js
+          spell-weaving.js
       renderer/
-        projector.html (Main game board view)
+        projector.html
         projector.js
-        host-panel.html (Admin control panel)
+        host-panel.html
         host-panel.js
+        round-table-renderer.js
         styles.css
     data/
-      questions.json (Hardcoded questions)
-  tablet-ui/ (Browser UI for players)
+      questions.json
+  tablet-ui/
     index.html
-    app.js (Client WebSocket and UI logic)
+    app.js
     styles.css
-  shared/ (Shared constants and types)
-    events.js (WebSocket event definitions)
-    game-constants.js (Game rules and states)
+  shared/
+    events.js
+    game-constants.js
   README.md
 
 Configuration
@@ -136,15 +290,11 @@ export const WS_CONFIG = {
   HOST: '0.0.0.0'
 };
 
-Change Number of Rounds
+Change Session Duration
 
-Edit shared/game-constants.js:
+Edit electron-host/src/server/session-manager.js:
 
-export const GAME_CONFIG = {
-  MIN_PLAYERS: 2,
-  MAX_PLAYERS: 3,
-  TOTAL_ROUNDS: 3,
-};
+const SESSION_DURATION_MS = 60 * 60 * 1000; // 60 minutes
 
 Add or Edit Questions
 
@@ -158,73 +308,46 @@ Edit electron-host/data/questions.json:
   "unit": "units"
 }
 
-Game Logic (Safe Segment Calculation)
-
-The game divides the answer range into equal segments (one per player).
-
-Example with 3 players:
-- Question: "How many km to the Moon?" (Range: 100,000 - 500,000)
-- Segment 1: 100,000 - 233,333
-- Segment 2: 233,333 - 366,666
-- Segment 3: 366,666 - 500,000
-
-If the correct answer is 384,400 km, it falls in Segment 3.
-
-Players who submitted values in Segment 3 are SAFE. Others are BURNED.
-
 Session Data
 
 Session results are automatically saved to:
 
-electron-host/data/session_<timestamp>.json
+electron-host/data/session_[timestamp].json
 
 This includes:
-- Questions asked
+- All games played
 - Player submissions
 - Round results
+- Final leaderboard
 
 Troubleshooting
 
 Players can't connect
-
 - Ensure all devices are on the same network
 - Check firewall settings (allow port 8080)
 - Verify the IP address is correct
 - Try using localhost if testing on the same machine
 
 Electron won't start
-
 - Make sure you ran npm install in the electron-host folder
 - Check Node.js version: node --version (should be v18+)
 
 Questions not loading
-
 - Verify electron-host/data/questions.json exists
 - Check JSON syntax is valid
 
-Known Limitations (Phase 1 MVP)
+Game not progressing
+- Check browser console for errors
+- Verify WebSocket connection established
+- Ensure all players have submitted answers
 
-- No authentication or player validation
-- No persistence beyond in-memory state
-- No recovery from disconnections
-- Placeholder visuals only
-- Manual progression required (no timers)
-- Fixed to 2-3 players (architecture supports 8)
+Known Limitations
 
-Next Steps (Phase 2+)
-
-Not included in this MVP:
-- Auto-progression with timers
-- Enhanced animations and visual effects
-- Support for 4-8 players
-- Multiple mini-games
-- Persistent leaderboards
-- Reconnection handling
-- Admin tooling
-
-License
-
-This is a prototype project. No license specified.
+- Sound effects use basic oscillator tones (no professional audio)
+- Canvas animations could be optimized for lower-end devices
+- Error handling is basic (needs retry logic and better messages)
+- No offline mode (requires active WebSocket connection)
+- Session data stored in memory (lost on server restart)
 
 Testing Checklist
 
@@ -233,13 +356,21 @@ Testing Checklist
 - WebSocket server starts on port 8080
 - Players can connect from tablets
 - Player names appear in lobby
-- Game starts when host clicks "Start Game"
+- Game starts when host clicks "Begin Game"
+- All 4 mini-games playable end-to-end
 - Questions display on both projector and tablets
-- Players can submit answers via slider
-- Round resolves correctly with safe/burned results
-- Multiple rounds progress correctly
-- Final results display at end of game
-- Session data is saved to JSON
+- Players can interact with all game UIs
+- Round resolves correctly with proper scoring
+- Break phases show with purchasing options
+- Hints and sabotages work correctly
+- Coins awarded and tracked properly
+- Session history saved to JSON
+- Final leaderboard displays correctly
 
-Built for Phase 1 MVP - Quiz of the Dragon
+License
+
+This is a prototype project. No license specified.
+
+Built for Phase 4 - Quiz of the Dragon Round Table Edition
+
 

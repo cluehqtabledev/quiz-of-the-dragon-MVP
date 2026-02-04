@@ -6,7 +6,8 @@
 import { app, BrowserWindow, ipcMain } from 'electron';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { GameWebSocketServer } from './src/server/websocket-server.js';
+// Phase 4: Use Round Table WebSocket Server
+import { RoundTableWebSocketServer } from './src/server/round-table-websocket-server.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -70,18 +71,30 @@ function createProjector() {
  * Initialize WebSocket server
  */
 function initializeWebSocketServer() {
-  wsServer = new GameWebSocketServer();
+  wsServer = new RoundTableWebSocketServer();
+  
+  // Set callback for renderer notifications
+  wsServer.setElectronCallback((event, data) => {
+    if (projectorWindow) {
+      projectorWindow.webContents.send(event, data);
+    }
+    if (hostPanelWindow) {
+      hostPanelWindow.webContents.send(event, data);
+    }
+  });
+  
   wsServer.start();
 
   // Forward game state updates to renderer windows
   setInterval(() => {
     if (hostPanelWindow) {
-      const state = wsServer.getGameState();
+      const state = wsServer.sessionManager.getSessionState();
       hostPanelWindow.webContents.send('game-state-update', state);
     }
     if (projectorWindow) {
-      const state = wsServer.getGameState();
+      const state = wsServer.sessionManager.getSessionState();
       projectorWindow.webContents.send('game-state-update', state);
+      projectorWindow.webContents.send('session-state-update', state);
     }
   }, 500);  // Update UI every 500ms
 }
@@ -92,57 +105,17 @@ function initializeWebSocketServer() {
 
 ipcMain.handle('host:start-session', async () => {
   try {
-    const state = wsServer.startSession();
-    return { success: true, state };
+    wsServer.sessionManager.startSession();
+    return { success: true };
   } catch (error) {
     return { success: false, error: error.message };
   }
 });
 
-ipcMain.handle('host:start-game', async () => {
+ipcMain.handle('host:begin-game', async () => {
   try {
-    const questionData = wsServer.startGame();
-    
-    // Send question to projector
-    if (projectorWindow) {
-      projectorWindow.webContents.send('question-start', questionData);
-    }
-    
-    return { success: true, questionData };
-  } catch (error) {
-    return { success: false, error: error.message };
-  }
-});
-
-ipcMain.handle('host:resolve-round', async () => {
-  try {
-    const results = wsServer.resolveRound();
-    
-    // Send results to projector
-    if (projectorWindow) {
-      projectorWindow.webContents.send('round-results', results);
-    }
-    
-    return { success: true, results };
-  } catch (error) {
-    return { success: false, error: error.message };
-  }
-});
-
-ipcMain.handle('host:continue-game', async () => {
-  try {
-    const result = wsServer.continueGame();
-    
-    // Send to projector based on state
-    if (projectorWindow) {
-      if (wsServer.gameState.state === 'RESULTS') {
-        projectorWindow.webContents.send('game-end', result);
-      } else {
-        projectorWindow.webContents.send('question-start', result);
-      }
-    }
-    
-    return { success: true, result };
+    await wsServer.sessionManager.beginGame();
+    return { success: true };
   } catch (error) {
     return { success: false, error: error.message };
   }
@@ -150,15 +123,24 @@ ipcMain.handle('host:continue-game', async () => {
 
 ipcMain.handle('host:end-session', async () => {
   try {
-    const state = wsServer.endSession();
-    return { success: true, state };
+    wsServer.sessionManager.endSession();
+    return { success: true };
+  } catch (error) {
+    return { success: false, error: error.message };
+  }
+});
+
+ipcMain.handle('host:skip-break', async () => {
+  try {
+    wsServer.sessionManager.breakPhaseManager.skip();
+    return { success: true };
   } catch (error) {
     return { success: false, error: error.message };
   }
 });
 
 ipcMain.handle('host:get-state', async () => {
-  return wsServer.getGameState();
+  return wsServer.sessionManager.getSessionState();
 });
 
 /**

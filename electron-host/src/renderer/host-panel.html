@@ -14,15 +14,23 @@
     </header>
 
     <section class="status-section">
-      <h3>Game Status</h3>
+      <h3>Session Status</h3>
       <div class="status-info">
         <div class="status-item">
           <span class="label">State:</span>
           <span id="game-state" class="value">IDLE</span>
         </div>
         <div class="status-item">
-          <span class="label">Round:</span>
-          <span id="current-round" class="value">0 / 0</span>
+          <span class="label">Time Elapsed:</span>
+          <span id="time-elapsed" class="value">0 min</span>
+        </div>
+        <div class="status-item">
+          <span class="label">Current Game:</span>
+          <span id="current-game" class="value">None</span>
+        </div>
+        <div class="status-item">
+          <span class="label">Bank Total:</span>
+          <span id="bank-total" class="value">0 coins</span>
         </div>
         <div class="status-item">
           <span class="label">Players:</span>
@@ -44,19 +52,19 @@
         <button id="btn-start-session" class="btn btn-primary">
           Start Session
         </button>
-        <button id="btn-start-game" class="btn btn-success" disabled>
-          Start Game
+        <button id="btn-begin-game" class="btn btn-success" disabled>
+          Begin Game
         </button>
-        <button id="btn-resolve-round" class="btn btn-warning" disabled>
-          Resolve Round
-        </button>
-        <button id="btn-continue" class="btn btn-info" disabled>
-          Continue
+        <button id="btn-skip-break" class="btn btn-info" disabled>
+          Skip Break
         </button>
         <button id="btn-end-session" class="btn btn-danger" disabled>
           End Session
         </button>
       </div>
+      <p class="help-text">
+        Start Session → Players Connect → Begin Game → Game Plays Automatically → Break → Next Game
+      </p>
     </section>
 
     <section class="log-section">
