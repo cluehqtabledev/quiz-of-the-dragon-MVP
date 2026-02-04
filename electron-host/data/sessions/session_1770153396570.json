@@ -1,0 +1,178 @@
+{
+  "sessionId": "session_1770153396570",
+  "startTime": 1770153396570,
+  "endTime": 1770153917148,
+  "players": [
+    [
+      "player_1770153373746_hnd6kb7vy",
+      {
+        "id": "player_1770153373746_hnd6kb7vy",
+        "name": "a",
+        "deviceId": "device_1770153373746",
+        "segmentIndex": 6,
+        "connected": true,
+        "eliminated": false
+      }
+    ],
+    [
+      "player_1770153381603_d9n3kd0q6",
+      {
+        "id": "player_1770153381603_d9n3kd0q6",
+        "name": "b",
+        "deviceId": "device_1770153381602",
+        "segmentIndex": 7,
+        "connected": true,
+        "eliminated": false
+      }
+    ],
+    [
+      "player_1770153390266_g8l74b0yh",
+      {
+        "id": "player_1770153390266_g8l74b0yh",
+        "name": "c",
+        "deviceId": "device_1770153390265",
+        "segmentIndex": 0,
+        "connected": true,
+        "eliminated": false
+      }
+    ]
+  ],
+  "gameHistory": [],
+  "economyHistory": [],
+  "events": [],
+  "duration": 520578,
+  "finalStats": {
+    "totalTime": 8.4654,
+    "gamesPlayed": 2,
+    "bankTotal": 650,
+    "playerBalances": {
+      "player_1770153373746_hnd6kb7vy": 300,
+      "player_1770153381603_d9n3kd0q6": 200,
+      "player_1770153390266_g8l74b0yh": 150
+    },
+    "gameHistory": [
+      {
+        "gameId": "QUIZ_OF_THE_DRAGON",
+        "gameName": "Quiz of the Dragon",
+        "timestamp": 1770153611775,
+        "elapsedTime": 0.11641666666666667
+      },
+      {
+        "gameId": "HOLY_HAND_GRENADE",
+        "gameName": "Holy Hand Grenade",
+        "timestamp": 1770153766382,
+        "elapsedTime": 4.284916666666667
+      }
+    ],
+    "finalStandings": [
+      {
+        "playerId": "player_1770153373746_hnd6kb7vy",
+        "playerName": "Unknown",
+        "coins": 300,
+        "bankContribution": 300
+      },
+      {
+        "playerId": "player_1770153381603_d9n3kd0q6",
+        "playerName": "Unknown",
+        "coins": 200,
+        "bankContribution": 200
+      },
+      {
+        "playerId": "player_1770153390266_g8l74b0yh",
+        "playerName": "Unknown",
+        "coins": 150,
+        "bankContribution": 150
+      }
+    ]
+  },
+  "economyState": {
+    "playerCoins": [
+      [
+        "player_1770153373746_hnd6kb7vy",
+        300
+      ],
+      [
+        "player_1770153381603_d9n3kd0q6",
+        200
+      ],
+      [
+        "player_1770153390266_g8l74b0yh",
+        150
+      ]
+    ],
+    "sharedBank": 650,
+    "transactionHistory": [
+      {
+        "playerId": "player_1770153373746_hnd6kb7vy",
+        "amount": 150,
+        "reason": "Quiz of the Dragon - Rank 1",
+        "timestamp": 1770153611771,
+        "banked": true
+      },
+      {
+        "playerId": "player_1770153381603_d9n3kd0q6",
+        "amount": 100,
+        "reason": "Quiz of the Dragon - Rank 2",
+        "timestamp": 1770153611772,
+        "banked": true
+      },
+      {
+        "playerId": "player_1770153390266_g8l74b0yh",
+        "amount": 75,
+        "reason": "Quiz of the Dragon - Rank 3",
+        "timestamp": 1770153611773,
+        "banked": true
+      },
+      {
+        "playerId": "player_1770153373746_hnd6kb7vy",
+        "amount": 150,
+        "reason": "Holy Hand Grenade survival",
+        "timestamp": 1770153761374,
+        "banked": true
+      },
+      {
+        "playerId": "player_1770153381603_d9n3kd0q6",
+        "amount": 100,
+        "reason": "Holy Hand Grenade survival",
+        "timestamp": 1770153761376,
+        "banked": true
+      },
+      {
+        "playerId": "player_1770153390266_g8l74b0yh",
+        "amount": 75,
+        "reason": "Holy Hand Grenade survival",
+        "timestamp": 1770153761376,
+        "banked": true
+      }
+    ],
+    "summary": {
+      "bankTotal": 650,
+      "playerBalances": {
+        "player_1770153373746_hnd6kb7vy": 300,
+        "player_1770153381603_d9n3kd0q6": 200,
+        "player_1770153390266_g8l74b0yh": 150
+      },
+      "totalPlayerCoins": 650,
+      "totalCoinsInSystem": 1300,
+      "transactionCount": 6
+    }
+  },
+  "roleState": {
+    "rolesAssigned": true,
+    "blackKnightId": "player_1770153373746_hnd6kb7vy",
+    "playerRoles": [
+      [
+        "player_1770153373746_hnd6kb7vy",
+        "BLACK_KNIGHT"
+      ],
+      [
+        "player_1770153381603_d9n3kd0q6",
+        "REGULAR"
+      ],
+      [
+        "player_1770153390266_g8l74b0yh",
+        "REGULAR"
+      ]
+    ]
+  }
+}

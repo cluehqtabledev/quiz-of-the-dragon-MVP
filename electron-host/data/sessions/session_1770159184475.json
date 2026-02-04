@@ -1,0 +1,211 @@
+{
+  "sessionId": "session_1770159184475",
+  "startTime": 1770159184475,
+  "endTime": 1770160799624,
+  "players": [
+    [
+      "player_1770159172685_39984sfau",
+      {
+        "id": "player_1770159172685_39984sfau",
+        "name": "a",
+        "deviceId": "device_1770159172685",
+        "segmentIndex": 3,
+        "connected": true,
+        "eliminated": false
+      }
+    ],
+    [
+      "player_1770159179040_5c7qeyj1u",
+      {
+        "id": "player_1770159179040_5c7qeyj1u",
+        "name": "b",
+        "deviceId": "device_1770159179040",
+        "segmentIndex": 4,
+        "connected": true,
+        "eliminated": false
+      }
+    ],
+    [
+      "player_1770159181765_n0tt19axq",
+      {
+        "id": "player_1770159181765_n0tt19axq",
+        "name": "c",
+        "deviceId": "device_1770159181765",
+        "segmentIndex": 5,
+        "connected": true,
+        "eliminated": false
+      }
+    ]
+  ],
+  "gameHistory": [],
+  "economyHistory": [],
+  "events": [],
+  "duration": 1615149,
+  "finalStats": {
+    "totalTime": 26.91905,
+    "gamesPlayed": 4,
+    "bankTotal": 975,
+    "playerBalances": {
+      "player_1770159172685_39984sfau": 450,
+      "player_1770159179040_5c7qeyj1u": 300,
+      "player_1770159181765_n0tt19axq": 225
+    },
+    "gameHistory": [
+      {
+        "gameId": "MEMORY_JOUSTING",
+        "gameName": "Memory Jousting",
+        "timestamp": 1770159306562,
+        "elapsedTime": 0.10365
+      },
+      {
+        "gameId": "QUIZ_OF_THE_DRAGON",
+        "gameName": "Quiz of the Dragon",
+        "timestamp": 1770159726278,
+        "elapsedTime": 5.560316666666667
+      },
+      {
+        "gameId": "SPELL_WEAVING",
+        "gameName": "Spell Weaving",
+        "timestamp": 1770160177723,
+        "elapsedTime": 14.079166666666667
+      },
+      {
+        "gameId": "HOLY_HAND_GRENADE",
+        "gameName": "Holy Hand Grenade",
+        "timestamp": 1770160496613,
+        "elapsedTime": 21.78105
+      }
+    ],
+    "finalStandings": [
+      {
+        "playerId": "player_1770159172685_39984sfau",
+        "playerName": "Unknown",
+        "coins": 450,
+        "bankContribution": 450
+      },
+      {
+        "playerId": "player_1770159179040_5c7qeyj1u",
+        "playerName": "Unknown",
+        "coins": 300,
+        "bankContribution": 300
+      },
+      {
+        "playerId": "player_1770159181765_n0tt19axq",
+        "playerName": "Unknown",
+        "coins": 225,
+        "bankContribution": 225
+      }
+    ]
+  },
+  "economyState": {
+    "playerCoins": [
+      [
+        "player_1770159172685_39984sfau",
+        450
+      ],
+      [
+        "player_1770159179040_5c7qeyj1u",
+        300
+      ],
+      [
+        "player_1770159181765_n0tt19axq",
+        225
+      ]
+    ],
+    "sharedBank": 975,
+    "transactionHistory": [
+      {
+        "playerId": "player_1770159172685_39984sfau",
+        "amount": 150,
+        "reason": "Memory Jousting performance",
+        "timestamp": 1770159301557,
+        "banked": true
+      },
+      {
+        "playerId": "player_1770159179040_5c7qeyj1u",
+        "amount": 100,
+        "reason": "Memory Jousting performance",
+        "timestamp": 1770159301557,
+        "banked": true
+      },
+      {
+        "playerId": "player_1770159181765_n0tt19axq",
+        "amount": 75,
+        "reason": "Memory Jousting performance",
+        "timestamp": 1770159301558,
+        "banked": true
+      },
+      {
+        "playerId": "player_1770159172685_39984sfau",
+        "amount": 150,
+        "reason": "Quiz of the Dragon - Rank 1",
+        "timestamp": 1770159726275,
+        "banked": true
+      },
+      {
+        "playerId": "player_1770159179040_5c7qeyj1u",
+        "amount": 100,
+        "reason": "Quiz of the Dragon - Rank 2",
+        "timestamp": 1770159726276,
+        "banked": true
+      },
+      {
+        "playerId": "player_1770159181765_n0tt19axq",
+        "amount": 75,
+        "reason": "Quiz of the Dragon - Rank 3",
+        "timestamp": 1770159726276,
+        "banked": true
+      },
+      {
+        "playerId": "player_1770159172685_39984sfau",
+        "amount": 150,
+        "reason": "Spell Weaving mastery",
+        "timestamp": 1770160172702,
+        "banked": true
+      },
+      {
+        "playerId": "player_1770159179040_5c7qeyj1u",
+        "amount": 100,
+        "reason": "Spell Weaving mastery",
+        "timestamp": 1770160172703,
+        "banked": true
+      },
+      {
+        "playerId": "player_1770159181765_n0tt19axq",
+        "amount": 75,
+        "reason": "Spell Weaving mastery",
+        "timestamp": 1770160172704,
+        "banked": true
+      }
+    ],
+    "summary": {
+      "bankTotal": 975,
+      "playerBalances": {
+        "player_1770159172685_39984sfau": 450,
+        "player_1770159179040_5c7qeyj1u": 300,
+        "player_1770159181765_n0tt19axq": 225
+      },
+      "totalPlayerCoins": 975,
+      "totalCoinsInSystem": 1950,
+      "transactionCount": 9
+    }
+  },
+  "roleState": {
+    "rolesAssigned": true,
+    "blackKnightId": "player_1770159179040_5c7qeyj1u",
+    "playerRoles": [
+      [
+        "player_1770159172685_39984sfau",
+        "REGULAR"
+      ],
+      [
+        "player_1770159179040_5c7qeyj1u",
+        "BLACK_KNIGHT"
+      ],
+      [
+        "player_1770159181765_n0tt19axq",
+        "REGULAR"
+      ]
+    ]
+  }
+}

@@ -1,25 +1,27 @@
 /**
- * Host Control Panel UI Logic
+ * Host Control Panel UI Logic - Phase 4
  */
 
 let currentState = {
   state: 'IDLE',
   players: [],
-  currentRound: 0,
-  totalRounds: 0
+  elapsedTime: 0,
+  currentMiniGame: null,
+  bankTotal: 0
 };
 
 // DOM Elements
 const gameStateEl = document.getElementById('game-state');
-const currentRoundEl = document.getElementById('current-round');
+const timeElapsedEl = document.getElementById('time-elapsed');
+const currentGameEl = document.getElementById('current-game');
+const bankTotalEl = document.getElementById('bank-total');
 const playerCountEl = document.getElementById('player-count');
 const playersListEl = document.getElementById('players-list');
 const activityLogEl = document.getElementById('activity-log');
 
 const btnStartSession = document.getElementById('btn-start-session');
-const btnStartGame = document.getElementById('btn-start-game');
-const btnResolveRound = document.getElementById('btn-resolve-round');
-const btnContinue = document.getElementById('btn-continue');
+const btnBeginGame = document.getElementById('btn-begin-game');
+const btnSkipBreak = document.getElementById('btn-skip-break');
 const btnEndSession = document.getElementById('btn-end-session');
 
 /**
@@ -28,9 +30,8 @@ const btnEndSession = document.getElementById('btn-end-session');
 function init() {
   // Set up button event listeners
   btnStartSession.addEventListener('click', handleStartSession);
-  btnStartGame.addEventListener('click', handleStartGame);
-  btnResolveRound.addEventListener('click', handleResolveRound);
-  btnContinue.addEventListener('click', handleContinue);
+  btnBeginGame.addEventListener('click', handleBeginGame);
+  btnSkipBreak.addEventListener('click', handleSkipBreak);
   btnEndSession.addEventListener('click', handleEndSession);
 
   // Listen for game state updates from main process
@@ -38,20 +39,11 @@ function init() {
     updateGameState(state);
   });
 
-  window.hostAPI.onQuestionStart((data) => {
-    logActivity(`Question ${data.roundNumber} started: ${data.question.text}`);
-  });
-
-  window.hostAPI.onRoundResults((data) => {
-    logActivity(`Round resolved. Safe segment: ${data.safeSegment.min.toFixed(0)} - ${data.safeSegment.max.toFixed(0)}`);
-  });
-
-  window.hostAPI.onGameEnd((data) => {
-    logActivity('Game ended!');
-  });
-
   // Initial state fetch
   loadGameState();
+  
+  // Refresh state every second
+  setInterval(loadGameState, 1000);
 }
 
 /**
@@ -70,16 +62,16 @@ function updateGameState(state) {
 
   // Update status displays
   gameStateEl.textContent = state.state;
-  currentRoundEl.textContent = `${state.currentRound} / ${state.totalRounds}`;
-  
-  const connectedPlayers = state.players.filter(p => p.connected);
-  playerCountEl.textContent = connectedPlayers.length;
+  timeElapsedEl.textContent = `${Math.floor(state.elapsedTime)} min`;
+  currentGameEl.textContent = state.currentMiniGame || 'None';
+  bankTotalEl.textContent = `${state.bankTotal} coins`;
+  playerCountEl.textContent = state.players.length;
 
   // Update players list
   updatePlayersList(state.players);
 
   // Update button states
-  updateButtonStates(state.state, connectedPlayers.length);
+  updateButtonStates(state.state, state.players.length);
 }
 
 /**
@@ -92,18 +84,14 @@ function updatePlayersList(players) {
   }
 
   playersListEl.innerHTML = players.map(player => {
-    const statusIcon = player.connected ? 
-      (player.isAlive === false ? '💀 Eliminated' :
-       player.submitted ? '✓ Submitted' : '⏳ Waiting') : 
-      '⚫ Disconnected';
-    
-    const statusClass = player.isAlive === false ? 'eliminated' : 
-                        player.connected ? 'connected' : 'disconnected';
+    const roleIcon = player.role === 'BLACK_KNIGHT' ? '⚔️' : '';
+    const coinCount = player.coins || 0;
+    const statusClass = player.connected ? 'connected' : 'disconnected';
     
     return `
       <div class="player-item ${statusClass}">
-        <span class="player-name">${player.name}</span>
-        <span class="player-status">${statusIcon}</span>
+        <span class="player-name">${roleIcon} ${player.name}</span>
+        <span class="player-status">${coinCount} coins</span>
       </div>
     `;
   }).join('');
@@ -115,9 +103,8 @@ function updatePlayersList(players) {
 function updateButtonStates(gameState, playerCount) {
   // Reset all buttons
   btnStartSession.disabled = false;
-  btnStartGame.disabled = true;
-  btnResolveRound.disabled = true;
-  btnContinue.disabled = true;
+  btnBeginGame.disabled = true;
+  btnSkipBreak.disabled = true;
   btnEndSession.disabled = true;
 
   switch (gameState) {
@@ -127,22 +114,22 @@ function updateButtonStates(gameState, playerCount) {
 
     case 'LOBBY':
       btnStartSession.disabled = true;
-      btnStartGame.disabled = playerCount < 2;  // Need at least 2 players
+      btnBeginGame.disabled = playerCount < 2;  // Need at least 2 players
       btnEndSession.disabled = false;
       break;
 
-    case 'QUESTION':
-      btnResolveRound.disabled = false;
+    case 'ROLE_ASSIGNMENT':
+    case 'MINIGAME_ACTIVE':
       btnEndSession.disabled = false;
       break;
 
-    case 'RESOLUTION':
-      btnContinue.disabled = false;
+    case 'BREAK':
+      btnSkipBreak.disabled = false;
       btnEndSession.disabled = false;
       break;
 
-    case 'RESULTS':
-      btnEndSession.disabled = false;
+    case 'END_GAME':
+      // All disabled after game ends
       break;
   }
 }
@@ -176,28 +163,19 @@ async function handleStartSession() {
   }
 }
 
-async function handleStartGame() {
-  const result = await window.hostAPI.startGame();
+async function handleBeginGame() {
+  const result = await window.hostAPI.beginGame();
   if (result.success) {
-    logActivity('Game started!');
+    logActivity('Game beginning - assigning roles');
   } else {
     logActivity(`Error: ${result.error}`);
   }
 }
 
-async function handleResolveRound() {
-  const result = await window.hostAPI.resolveRound();
+async function handleSkipBreak() {
+  const result = await window.hostAPI.skipBreak();
   if (result.success) {
-    logActivity('Round resolved');
-  } else {
-    logActivity(`Error: ${result.error}`);
-  }
-}
-
-async function handleContinue() {
-  const result = await window.hostAPI.continueGame();
-  if (result.success) {
-    logActivity('Continuing...');
+    logActivity('Break skipped - starting next game');
   } else {
     logActivity(`Error: ${result.error}`);
   }
@@ -214,5 +192,25 @@ async function handleEndSession() {
   }
 }
 
+/**
+ * Log activity
+ */
+function logActivity(message) {
+  const timestamp = new Date().toLocaleTimeString();
+  const entry = document.createElement('p');
+  entry.className = 'log-entry';
+  entry.textContent = `[${timestamp}] ${message}`;
+  activityLogEl.insertBefore(entry, activityLogEl.firstChild);
+  
+  // Keep only last 50 entries
+  while (activityLogEl.children.length > 50) {
+    activityLogEl.removeChild(activityLogEl.lastChild);
+  }
+}
+
 // Initialize when DOM is ready
-init();
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}

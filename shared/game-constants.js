@@ -12,10 +12,10 @@ export const GAME_STATES = {
   RESULTS: 'RESULTS'
 };
 
-// Phase 2 Final MVP Configuration
+// Phase 2 Final MVP Configuration (Legacy - for backward compatibility)
 export const GAME_CONFIG = {
   MIN_PLAYERS: 2,
-  MAX_PLAYERS: 3,  // MVP supports 2-3, but architecture allows expansion to 8
+  MAX_PLAYERS: 8,  // Phase 4: Supports up to 8 players
   TOTAL_ROUNDS: 3,
   QUESTION_TIME_LIMIT: 30000,  // 30 seconds per question
   COUNTDOWN_WARNING_TIME: 10000,  // Show warning at 10 seconds
@@ -24,6 +24,15 @@ export const GAME_CONFIG = {
   HEARTBEAT_INTERVAL: 30000,  // 30 seconds WebSocket ping
   RECONNECT_ATTEMPTS: 3,
   RECONNECT_DELAY: 2000  // 2 seconds
+};
+
+// Phase 4: Quiz of the Dragon Configuration
+export const QOD_CONFIG = {
+  MAX_QUESTIONS: 6,
+  QUESTION_TIME_LIMIT: 20000,  // 20 seconds per question
+  COUNTDOWN_WARNING_TIME: 10000,  // 10 seconds warning
+  SEGMENT_COUNT: 8,  // 8 segments on Round Table
+  MIN_TIME_REQUIRED: 15  // 15 minutes minimum
 };
 
 // WebSocket configuration

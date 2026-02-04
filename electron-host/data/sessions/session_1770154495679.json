@@ -1,0 +1,205 @@
+{
+  "sessionId": "session_1770154495679",
+  "startTime": 1770154495679,
+  "endTime": 1770155923325,
+  "players": [
+    [
+      "player_1770154467402_baufmgacr",
+      {
+        "id": "player_1770154467402_baufmgacr",
+        "name": "a",
+        "deviceId": "device_1770154467402",
+        "segmentIndex": 7,
+        "connected": true,
+        "eliminated": false
+      }
+    ],
+    [
+      "player_1770154482258_g5q277pfw",
+      {
+        "id": "player_1770154482258_g5q277pfw",
+        "name": "c",
+        "deviceId": "device_1770154482258",
+        "segmentIndex": 2,
+        "connected": true,
+        "eliminated": false
+      }
+    ],
+    [
+      "player_1770154491167_utauveaqo",
+      {
+        "id": "player_1770154491167_utauveaqo",
+        "name": "b",
+        "deviceId": "device_1770154491167",
+        "segmentIndex": 3,
+        "connected": true,
+        "eliminated": false
+      }
+    ]
+  ],
+  "gameHistory": [],
+  "economyHistory": [],
+  "events": [],
+  "duration": 1427646,
+  "finalStats": {
+    "totalTime": 13.91365,
+    "gamesPlayed": 3,
+    "bankTotal": 975,
+    "playerBalances": {
+      "player_1770154467402_baufmgacr": 375,
+      "player_1770154482258_g5q277pfw": 350,
+      "player_1770154491167_utauveaqo": 250
+    },
+    "gameHistory": [
+      {
+        "gameId": "MEMORY_JOUSTING",
+        "gameName": "Memory Jousting",
+        "timestamp": 1770154619262,
+        "elapsedTime": 0.12706666666666666
+      },
+      {
+        "gameId": "QUIZ_OF_THE_DRAGON",
+        "gameName": "Quiz of the Dragon",
+        "timestamp": 1770154896336,
+        "elapsedTime": 3.2072166666666666
+      },
+      {
+        "gameId": "HOLY_HAND_GRENADE",
+        "gameName": "Holy Hand Grenade",
+        "timestamp": 1770155027717,
+        "elapsedTime": 7.1505833333333335
+      }
+    ],
+    "finalStandings": [
+      {
+        "playerId": "player_1770154467402_baufmgacr",
+        "playerName": "Unknown",
+        "coins": 375,
+        "bankContribution": 375
+      },
+      {
+        "playerId": "player_1770154482258_g5q277pfw",
+        "playerName": "Unknown",
+        "coins": 350,
+        "bankContribution": 350
+      },
+      {
+        "playerId": "player_1770154491167_utauveaqo",
+        "playerName": "Unknown",
+        "coins": 250,
+        "bankContribution": 250
+      }
+    ]
+  },
+  "economyState": {
+    "playerCoins": [
+      [
+        "player_1770154467402_baufmgacr",
+        375
+      ],
+      [
+        "player_1770154482258_g5q277pfw",
+        350
+      ],
+      [
+        "player_1770154491167_utauveaqo",
+        250
+      ]
+    ],
+    "sharedBank": 975,
+    "transactionHistory": [
+      {
+        "playerId": "player_1770154467402_baufmgacr",
+        "amount": 150,
+        "reason": "Memory Jousting performance",
+        "timestamp": 1770154614244,
+        "banked": true
+      },
+      {
+        "playerId": "player_1770154482258_g5q277pfw",
+        "amount": 100,
+        "reason": "Memory Jousting performance",
+        "timestamp": 1770154614245,
+        "banked": true
+      },
+      {
+        "playerId": "player_1770154491167_utauveaqo",
+        "amount": 75,
+        "reason": "Memory Jousting performance",
+        "timestamp": 1770154614246,
+        "banked": true
+      },
+      {
+        "playerId": "player_1770154467402_baufmgacr",
+        "amount": 150,
+        "reason": "Quiz of the Dragon - Rank 1",
+        "timestamp": 1770154896332,
+        "banked": true
+      },
+      {
+        "playerId": "player_1770154482258_g5q277pfw",
+        "amount": 100,
+        "reason": "Quiz of the Dragon - Rank 2",
+        "timestamp": 1770154896333,
+        "banked": true
+      },
+      {
+        "playerId": "player_1770154491167_utauveaqo",
+        "amount": 75,
+        "reason": "Quiz of the Dragon - Rank 3",
+        "timestamp": 1770154896334,
+        "banked": true
+      },
+      {
+        "playerId": "player_1770154482258_g5q277pfw",
+        "amount": 150,
+        "reason": "Holy Hand Grenade survival",
+        "timestamp": 1770155022696,
+        "banked": true
+      },
+      {
+        "playerId": "player_1770154491167_utauveaqo",
+        "amount": 100,
+        "reason": "Holy Hand Grenade survival",
+        "timestamp": 1770155022697,
+        "banked": true
+      },
+      {
+        "playerId": "player_1770154467402_baufmgacr",
+        "amount": 75,
+        "reason": "Holy Hand Grenade survival",
+        "timestamp": 1770155022698,
+        "banked": true
+      }
+    ],
+    "summary": {
+      "bankTotal": 975,
+      "playerBalances": {
+        "player_1770154467402_baufmgacr": 375,
+        "player_1770154482258_g5q277pfw": 350,
+        "player_1770154491167_utauveaqo": 250
+      },
+      "totalPlayerCoins": 975,
+      "totalCoinsInSystem": 1950,
+      "transactionCount": 9
+    }
+  },
+  "roleState": {
+    "rolesAssigned": true,
+    "blackKnightId": "player_1770154491167_utauveaqo",
+    "playerRoles": [
+      [
+        "player_1770154467402_baufmgacr",
+        "REGULAR"
+      ],
+      [
+        "player_1770154482258_g5q277pfw",
+        "REGULAR"
+      ],
+      [
+        "player_1770154491167_utauveaqo",
+        "BLACK_KNIGHT"
+      ]
+    ]
+  }
+}

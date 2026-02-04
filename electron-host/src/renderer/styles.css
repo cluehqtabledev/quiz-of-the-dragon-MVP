@@ -593,3 +593,75 @@ section h3 {
   text-align: center;
   color: #ffd700;
 }
+
+/* ============================================
+   ROUND TABLE SCREEN (Phase 4)
+   ============================================ */
+
+.round-table-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+}
+
+.table-title {
+  font-size: 48px;
+  margin-bottom: 20px;
+  text-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+  color: #ffd700;
+  text-align: center;
+}
+
+.table-svg-container {
+  flex: 1;
+  width: 100%;
+  max-width: 800px;
+  max-height: 800px;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 20px auto;
+  position: relative;
+}
+
+.round-table-svg {
+  width: 100%;
+  height: 100%;
+  max-width: 800px;
+  max-height: 800px;
+}
+
+.table-info {
+  display: flex;
+  gap: 40px;
+  margin-top: 20px;
+}
+
+.info-panel {
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(255, 215, 0, 0.3);
+  border-radius: 12px;
+  padding: 15px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 200px;
+}
+
+.info-label {
+  font-size: 14px;
+  color: #aaa;
+  margin-bottom: 5px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.info-value {
+  font-size: 24px;
+  font-weight: bold;
+  color: #ffd700;
+}
